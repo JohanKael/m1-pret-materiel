@@ -253,7 +253,7 @@ Les deux défauts sont:
 
 - [x] `php init.php` recrée la base sans erreur  
 - [x] Numéro ETU renseigné en tête de journal  
-- [ ] Journal placé dans `journal/seance-02/` du dépôt public  
-- [ ] Captures dans `journal/seance-02/captures/`  
-- [ ] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés  
-- [ ] Tag `seance-02` créé et poussé
+- [x] Journal placé dans `journal/seance-02/` du dépôt public  
+- [x] Captures dans `journal/seance-02/captures/`  
+- [x] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés  
+- [x] Tag `seance-02` créé et poussé
