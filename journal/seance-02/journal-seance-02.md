@@ -5,7 +5,7 @@
 | **Numéro ETU** | ETU001803 |
 | **Nom et prénom** | RAFANOMEZANTSOA Johan Kaël |
 | **Date** | 22/12/2026 |
-| **Durée réelle** | 22h10 - 00h25 -> 11h30 - 13h -> 15h - 16h30   |
+| **Durée réelle** | 22h10 - 00h25 -> 11h30 - 13h -> 15h - 16h30 -> 19h15 - 20h   |
 | **Dépôt public** | https://github.com/JohanKael/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
 | **Dernier commit** |  |
@@ -36,7 +36,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |  | 3 | Complétion du cahier de charges. Test de formulaire vide et input invalide. Vérification de changement d'état d'emprunt. Test d'emprunt de matériel déjà emprunté fait.   | Difficulté sur le  display des valeurs saisies même après l'apparition d'erreur  | Il suffit d'échapper la value de $_POST   |
 |  | 4 | Complétion du cahier de charges. Modification de la redirection dans formulaire.php fait.  |  |  |
 |  | 5 | Factorisation des headers et footers dans différents pages et intégration de ces dernières dans toutes les pages avec un titre de page différent | Syntaxe d'intégration oublié | Demande à l'IA comment intégrer une portion de page dynamique dans une autre page |
-|  | 6 |  |  |  |
+|  | 6 | Test d'injection SQL. Préparation de requête préparé et test de nouveau |  |  |
 |  | 7 |  |  |  |
 
 ### Questions posées par le TP
@@ -80,11 +80,30 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ### Expérience A : injection SQL
 
-- **Requête avec concaténation** (copiez la ligne de code) :  
-- **Recherche normale** (valeur saisie et résultat) :  
-- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :  
-- **Correction appliquée** (copiez la ligne de code) :  
-- **Résultat après correction** :
+- **Requête avec concaténation** (copiez la ligne de code) : $q = $_GET['q'] ?? '';
+$sql = "SELECT * FROM equipements";
+if ($q !== '') {
+    $sql .= " WHERE designation = '" . $q . "'";
+}
+$sql .= " ORDER BY designation ASC";
+$equipements = $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
+- **Recherche normale** (valeur saisie et résultat) : Caméra(valeur saisie), Caméra(résultat)
+- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication : SELECT * FROM equipements WHERE designation='' OR '1'='1' ORDER BY designation ASC(requête obtenue), tous les équipements(résultat affiché), cela recherche une désignation vide mais quand il y a l'opérateur OR avec '1'='1' qui est toujours vrai alors tous les équipements sont obtenus.
+- **Correction appliquée** (copiez la ligne de code) :     $pdo = connecter();
+    $q = $_GET['q'] ?? '';
+    $sql = "SELECT * FROM equipements";
+          if ($q !== '') {
+        $sql .= " WHERE designation = :q";
+    }
+    $sql .= " ORDER BY designation ASC";
+    $stmt = $pdo->prepare($sql);
+    if ($q !== '') {
+        $stmt->execute(['q' => $q]);
+    } else {
+        $stmt->execute();
+    }
+    $equipements = $stmt->fetchAll(PDO::FETCH_ASSOC);
+- **Résultat après correction** : Aucun équipement
 
 ### Expérience B : faille XSS
 

@@ -1,8 +1,29 @@
 <?php
+
     require __DIR__ . '/inc/db.php';
 
     $pdo = connecter();
-    $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+
+    $q = $_GET['q'] ?? '';
+
+    $sql = "SELECT * FROM equipements";
+
+    if ($q !== '') {
+        $sql .= " WHERE designation = :q";
+    }
+
+    $sql .= " ORDER BY designation ASC";
+
+    $stmt = $pdo->prepare($sql);
+
+    if ($q !== '') {
+        $stmt->execute(['q' => $q]);
+    } else {
+        $stmt->execute();
+    }
+
+    $equipements = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
 ?>
 
     <?php
@@ -14,7 +35,28 @@
 
     ?>
 
-    <main class="py-5 d-flex flex-column justify-content-center">
+    <main class="py-5 d-flex flex-column justify-content-center gap-4">
+        
+        <form action="liste.php" method="GET" class="mb-4">
+            <div class="row g-2">
+                <div class="col-md-8 col-lg-6">
+                    <input
+                        type="search"
+                        name="q"
+                        class="form-control"
+                        placeholder="Rechercher par désignation..."
+                        value="<?= htmlspecialchars($q) ?>"
+                    >
+                </div>
+
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-primary">
+                        Rechercher
+                    </button>
+                </div>
+            </div>
+        </form>
+
         <h2 class="mb-3">Équipements</h2>
         <div class="table-responsive-xxl">
             <table class="table table-striped mb-0 table-borderless table-hover">
