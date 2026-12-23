@@ -5,7 +5,7 @@
 | **Numéro ETU** | ETU001803 |
 | **Nom et prénom** | RAFANOMEZANTSOA Johan Kaël |
 | **Date** | 22/12/2026 |
-| **Durée réelle** | 22h10 - 00h25 -> 11h30 - 13h -> 15h - 16h30 -> 19h15 - 20h   |
+| **Durée réelle** | 22h10 - 00h25 -> 11h30 - 13h -> 15h - 16h30 -> 19h15 - 20h -> 21h20 -    |
 | **Dépôt public** | https://github.com/JohanKael/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
 | **Dernier commit** |  |
@@ -36,7 +36,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |  | 3 | Complétion du cahier de charges. Test de formulaire vide et input invalide. Vérification de changement d'état d'emprunt. Test d'emprunt de matériel déjà emprunté fait.   | Difficulté sur le  display des valeurs saisies même après l'apparition d'erreur  | Il suffit d'échapper la value de $_POST   |
 |  | 4 | Complétion du cahier de charges. Modification de la redirection dans formulaire.php fait.  |  |  |
 |  | 5 | Factorisation des headers et footers dans différents pages et intégration de ces dernières dans toutes les pages avec un titre de page différent | Syntaxe d'intégration oublié | Demande à l'IA comment intégrer une portion de page dynamique dans une autre page |
-|  | 6 | Test d'injection SQL. Préparation de requête préparé et test de nouveau |  |  |
+|  | 6 | Test d'injection SQL. Préparation de requête préparé et test de nouveau.  |  |  |
 |  | 7 |  |  |  |
 
 ### Questions posées par le TP
@@ -59,7 +59,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
-> Réponse :
+> Réponse : Non, il y a aussi les vulnérabilités tel que XSS. Non, les deux sont complémentaires pour bien protéger l'application
 
 ---
 
@@ -67,12 +67,12 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Test | Résultat observé | Conforme au cahier des charges ? |
 | :---- | :---- | :---- |
-| Formulaire vide |  |  |
-| E-mail invalide |  |  |
-| Retour antérieur à la sortie |  |  |
-| Prêt valide : prêt enregistré, état de l'équipement modifié |  |  |
-| Actualisation (F5) après enregistrement |  |  |
-| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement |  |  |
+| Formulaire vide | Message d'erreur sur tous les champs vides  | Oui |
+| E-mail invalide | Message d'erreur disant 'L'adresse e-mail est invalide' | Oui |
+| Retour antérieur à la sortie | Message d'erreur disant 'la date de retour ne peut être antérieur à la date de sortie' | Oui |
+| Prêt valide : prêt enregistré, état de l'équipement modifié | Prêt validé, état changé en Prêté et redirection vers la page liste.php | Oui |
+| Actualisation (F5) après enregistrement | Toujours sur la liste.php | Oui |
+| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | Message disant 'Cet équipement n'existe pas ou n'est plus disponible.' | Oui |
 
 ---
 
@@ -107,11 +107,11 @@ $equipements = $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
 
 ### Expérience B : faille XSS
 
-- **Ligne de code sans échappement** :  
-- **Valeur enregistrée** :  
-- **Comportement observé dans la page** :  
-- **Explication** :  
-- **Correction appliquée et résultat** :
+- **Ligne de code sans échappement** :  <?= $pret['emprunteur'] ?>
+- **Valeur enregistrée** :  le <script>alert('XSS')</script> a été enregistré en tant qu'emprunteur dans la table prets
+- **Comportement observé dans la page** :  L'état de l'appareil est Prêté et lorsque qu'on essaye de voir dans les détails il y a une alerte et il n'y a pas de nom d'emprunteur
+- **Explication** : Le script est inséré dans la table et lors de la récupération de cette valeur-sans l'échappement-PHP l'insère directement dans le html envoyé au navigateur d'où le navigateur qui interprète la balise script et son éxecution
+- **Correction appliquée et résultat** : ré-ajouter l'échappement. Résultat: HTML affiche le nom de l'emprunteur comme <script>alert('XSS')</script>
 
 ---
 
