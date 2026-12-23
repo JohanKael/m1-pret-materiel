@@ -33,8 +33,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | :---- | :---- | :---- | :---- | :---- |
 |  | 1 | Complétion des trous des fichiers schema.sql, inc/db.php et init.php. Excution de php init.php. Vérification de l'existence de data/pret.sqlite qui est non répertorié dans git status. Relance de php init.php   |  |  |
 |  | 2 | Remplacement des tableaux statiques  par des tableaux dynamiques et complétion des trous. Ajout des pastilles de couleur selon l'état et un message lorsque la liste est vide  | Difficulté sur la façon d'écrire les conditions en PHP | Demande à l'IA sur comment on écrit les conditions sur PHP |
-|  | 3 | Complétion des cahiers de charge. Test de formulaire vide et input invalide. Vérification de changement d'état d'emprunt. Test d'emprunt de matériel déjà emprunté fait.   | Difficulté sur le  display des valeurs saisies même après l'apparition d'erreur  | Il suffit d'échapper la value de $_POST   |
-|  | 4 |  |  |  |
+|  | 3 | Complétion du cahier de charges. Test de formulaire vide et input invalide. Vérification de changement d'état d'emprunt. Test d'emprunt de matériel déjà emprunté fait.   | Difficulté sur le  display des valeurs saisies même après l'apparition d'erreur  | Il suffit d'échapper la value de $_POST   |
+|  | 4 | Complétion du cahier de charges. Modification de la redirection dans formulaire.php fait.  |  |  |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
 |  | 7 |  |  |  |
@@ -130,7 +130,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée** :  Test et affichage dans le endpoint donné
 - **Apprentissage** : Il n' y a aucun import, on utilise juste les $_POST et $_GET
 
-Échange n° 4
+### Échange n° 4
 
 - **Partie / niveau** :  Partie 3, Niveau 2
 - **Essai seul avant le prompt** :  Demande de l'utilité de la validation côté serveur si il y a déjà la validation côté client

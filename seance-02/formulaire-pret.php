@@ -118,7 +118,7 @@ try {
     $pdo->commit();
 
     // Redirection après succès
-    header('Location: liste.php');
+    header('Location: detail.php?id=' . $idEquipement);
     exit;
 
 } catch (PDOException $e) {
