@@ -5,7 +5,7 @@
 | **Numéro ETU** | ETU001803 |
 | **Nom et prénom** | RAFANOMEZANTSOA Johan Kaël |
 | **Date** | 22/12/2026 |
-| **Durée réelle** | 22h10 - 00h25 -> 11h30 - 13h -> 15h - 16h30 -> 19h15 - 20h -> 21h20 -    |
+| **Durée réelle** | 7h40    |
 | **Dépôt public** | https://github.com/JohanKael/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
 | **Dernier commit** |  |
@@ -37,7 +37,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |  | 4 | Complétion du cahier de charges. Modification de la redirection dans formulaire.php fait.  |  |  |
 |  | 5 | Factorisation des headers et footers dans différents pages et intégration de ces dernières dans toutes les pages avec un titre de page différent | Syntaxe d'intégration oublié | Demande à l'IA comment intégrer une portion de page dynamique dans une autre page |
 |  | 6 | Test d'injection SQL. Préparation de requête préparé et test de nouveau.  |  |  |
-|  | 7 |  |  |  |
+|  | 7 | Affichage de nombre des équipements par état |  |  |
 
 ### Questions posées par le TP
 
@@ -169,6 +169,15 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée** :  Débug dans l'IDE et vérification dans le navigateur.
 - **Apprentissage** : Il suffit de factoriser le code et de les appeller en php en require_once
 
+### Échange n° 6
+
+- **Partie / niveau** :  Partie 7, Niveau 3
+- **Essai seul avant le prompt** :  Utilisation d'une préparation de requête
+- **Prompt envoyé** :  Comment préparer et excécuter $stmt avec $pdo si on a pas de paramètre dynamique à lier dans la requête?
+- **Réponse retenue** : on peut toujours utiliser execute comme $stmt->execute();
+- **Réponse rejetée ou modifiée** :  
+- **Vérification effectuée** : Revue de code dans l'IDE et constatation des résultats dans le navigateur
+- **Apprentissage** : Quand on prépare une requête, on l'éxecute même sans paramètre et après on fetchAll();
 
 ---
 
@@ -184,8 +193,8 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 ## 7\. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :  
-- **Démarche suivie** :  
+- **Défi choisi** (A, B, C ou D) : D
+- **Démarche suivie** :  Préparation de requête en groupe by et affichage du nombre des états par état
 - **Résultat** (captures dans `journal/seance-02/captures/`) :  
 - **Limites constatées** :
 
@@ -194,44 +203,56 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 ## 8\. Auto-évaluation finale (sans IA, de mémoire)
 
 **1\. Différence entre GET et POST, avec un usage de chacun dans l'application**
+POST est utilisé pour les formulaires et GET pour afficher les données(dans les liens).  
+Usage GET: detail.php?id=1
+Usage POST: formulaire.php
 
 **2\. Pourquoi une requête préparée plutôt qu'une concaténation ?**
+C'est pour éviter les vulnérabilités surtout tel que les injections SQL
 
 **3\. Rôle de `htmlspecialchars`, et faille évitée**
+Elle transforme les caractères spéciaux en caractères que html peut comprendre. Faille évitée: XSS
 
 **4\. Pourquoi rediriger après un POST réussi ?**
+Pour éviter le renvoi du formulaire par maladresse
 
 **5\. Différence entre `include` et `require`**
+Include est facultatif-sans l'élément la page marche et charge toujours
+Require est pour les éléments et/ou variables nécessaires dans une page
 
 **6\. Deux défauts de l'organisation actuelle du code (une page, un fichier)**
+Les deux défauts sont:
+- les fonctions comme la validation POST ne sont pas mis dans des dossiers spécifiques
+- on se perd facilement si l'on garde cette structure mais qu'on crée plusieurs pages
 
 ---
 
 ## 9\. Bilan
 
-- **Une notion maintenant claire** :  
-- **Une notion encore floue** :  
+- **Une notion maintenant claire** :  l'échappement des données
+- **Une notion encore floue** : 
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :  
 - **Part du travail assistée par l'IA** (estimation en %) :  
-- **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3\) : 1\. 2\. 3\.  
-- **Question à poser en début de séance 3** :
+- **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3\) : 1\.if elsif pour la pastille des états 2\.répétitions de $pdo=connecter() partout au lieu de centralisation  3\. requête SQL directement dans les pages au lieu de centralisation
+- **Question à poser en début de séance 3** : C'est quoi XSS en détail et les vrais dangers que cela représente?
+
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 | :---- | :---- | :---- | :---- | :---- |
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☒ |
+| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☒ |
+| Requêtes préparées | ☐ | ☐ | ☐ | ☒ |
+| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☒ |
+| Échappement et failles XSS | ☐ | ☐ | ☐ | ☒ |
 
 ---
 
 ## 10\. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base sans erreur  
-- [ ] Numéro ETU renseigné en tête de journal  
+- [x] `php init.php` recrée la base sans erreur  
+- [x] Numéro ETU renseigné en tête de journal  
 - [ ] Journal placé dans `journal/seance-02/` du dépôt public  
 - [ ] Captures dans `journal/seance-02/captures/`  
 - [ ] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés  
