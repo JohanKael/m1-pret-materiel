@@ -1,3 +1,10 @@
+<?php
+    require __DIR__ . '/inc/db.php';
+
+    $pdo = connecter();
+    $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -69,47 +76,54 @@
                 </thead>
 
                 <tbody>
-                    <tr class="align-middle">
-                        <td class="py-2">VP-001</td>
-                        <td class="py-2">Vidéoprojecteur</td>
-                        <td class="align-middle">
-                            <p class="badge rounded-pill text-bg-success mb-0">
-                                Disponible
-                            </p>
-                        </td>
-                        <td><a class="border border-primary p-1 rounded link-underline link-underline-opacity-0" href="detail.php">Voir</a></td>
-                    </tr>
-                    <tr class="align-middle">
-                        <td>E-002</td>
-                        <td>Enceinte</td>
-                        <td class="align-middle">
-                            <p class="badge rounded-pill text-bg-danger mb-0">
-                                En panne
-                            </p>
-                        </td>
-                        <td><a class="border border-primary p-1 rounded link-underline link-underline-opacity-0" href="detail.php">Voir</a></td>
-                    </tr>
-                    <tr class="align-middle">
-                        <td>C-001</td>
-                        <td>Câble HDMI</td>
-                        <td class="align-middle">
-                            <p class="badge rounded-pill text-bg-success mb-0">
-                                Disponible
-                            </p>
-                        </td>
-                        <td><a class="border border-primary p-1 rounded link-underline link-underline-opacity-0" href="detail.php">Voir</a></td>
-                    </tr>
-                    <tr class="align-middle">
-                        <td>MC-001</td>
-                        <td>Micro</td>
-                        <td class="align-middle">
-                            <p class="badge rounded-pill text-bg-warning mb-0">
-                                Prêté
-                            </p>
-                        </td>
-                        <td><a class="border border-primary p-1 rounded link-underline link-underline-opacity-0" href="detail.php">Voir</a></td>
-                    </tr>
+
+                    <?php if (empty($equipements)): ?>
+
+                        <tr class="align-middle">
+                            <td colspan="4" class="py-2 text-center">
+                                Aucun équipement
+                            </td>
+                        </tr>
+
+                    <?php else: ?>
+
+                        <?php foreach ($equipements as $eq): ?>
+
+                            <tr class="align-middle">
+                                <td class="py-2"><?= e($eq['reference']) ?></td>
+
+                                <td class="py-2"><?= e($eq['designation']) ?></td>
+
+                                <td class="align-middle">
+                                    <p class="badge rounded-pill mb-0
+                                            <?php if ($eq['etat'] === 'Disponible'): ?>
+                                                text-bg-success
+                                            <?php elseif ($eq['etat'] === 'En panne'): ?>
+                                                text-bg-danger
+                                            <?php elseif ($eq['etat'] === 'Prêté'): ?>
+                                                text-bg-warning
+                                            <?php endif; ?>
+                                    ">
+                                        <?= e($eq['etat']) ?>
+                                    </p>
+                                </td>
+
+                                <td>
+                                    <a
+                                        class="border border-primary p-1 rounded link-underline link-underline-opacity-0"
+                                        href="detail.php?id=<?= (int) $eq['id'] ?>"
+                                    >
+                                        Voir
+                                    </a>
+                                </td>
+                            </tr>
+
+                        <?php endforeach; ?>
+
+                    <?php endif; ?>
+
                 </tbody>
+
             </table>
         </div>
     </main>

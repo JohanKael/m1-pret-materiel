@@ -5,7 +5,7 @@
 | **Numéro ETU** | ETU001803 |
 | **Nom et prénom** | RAFANOMEZANTSOA Johan Kaël |
 | **Date** | 22/12/2026 |
-| **Durée réelle** | 22h11 -  |
+| **Durée réelle** | 22h10 - 00h25 ->   |
 | **Dépôt public** | https://github.com/JohanKael/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
 | **Dernier commit** |  |
@@ -32,8 +32,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | :---- | :---- | :---- | :---- | :---- |
 |  | 1 | Complétion des trous des fichiers schema.sql, inc/db.php et init.php. Excution de php init.php. Vérification de l'existence de data/pret.sqlite qui est non répertorié dans git status. Relance de php init.php   |  |  |
-|  | 2 |  |  |  |
-|  | 3 |  |  |  |
+|  | 2 | Remplacement des tableaux statiques  par des tableaux dynamiques et complétion des trous. Ajout des pastilles de couleur selon l'état et un message lorsque la liste est vide  | Difficulté sur la façon d'écrire les conditions en PHP | Demande à l'IA sur comment on écrit les conditions sur PHP |
+|  | 3 | Complétion des cahiers de charge. Test de formulaire vide et input invalide. Vérification de changement d'état d'emprunt. Test d'emprunt de matériel déjà emprunté fait.   | Difficulté sur le  display des valeurs saisies même après l'apparition d'erreur  | Il suffit d'échapper la value de $_POST   |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
@@ -47,11 +47,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse :
+> Réponse : <?= ... ?> est pour afficher une variable dans html et <?php echo ... ?> pour afficher un résultat une logique dans PHP. (int) devant $eq['id'] pour assurer que c'est bien un int.
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse :
+> Réponse : Lors de l'envoi du formulaire, il y a la redirection vers la liste.php. Ce ne serait pas la même sans le redirect car il y aurait un risque de renvoi de formulaire.
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
@@ -112,15 +112,34 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :  
-- **Essai seul avant le prompt** :  
-- **Prompt envoyé** :  
-- **Réponse retenue** :  
+- **Partie / niveau** :  Partie 2, Niveau 1
+- **Essai seul avant le prompt** :  Essai de création des conditions manuellement et comme résultats, les équipements disparaissaient
+- **Prompt envoyé** :  Comment on écrit exactement les conditions en PHP?
+- **Réponse retenue** :  L'écriture des conditions ne contiennent pas de "{ }", il suffit d'utiliser un ":"
 - **Réponse rejetée ou modifiée** :  
-- **Vérification effectuée** :  
-- **Apprentissage** :
+- **Vérification effectuée** :  Changement dans le code et vérification de la liste dans le navigateur
+- **Apprentissage** : Les conditions en PHP ne contiennent pas nécessairement des "{ }" et il faut échapper les résultats venant de la base pour qu'elle s'affichent proprement
 
-*(Dupliquez le bloc autant de fois que nécessaire.)*
+### Échange n° 3
+
+- **Partie / niveau** :  Partie 3, Niveau 2
+- **Essai seul avant le prompt** :  Essai manuel d'envoi des données en POST
+- **Prompt envoyé** :  Dans php sans framework, comment se passe l'envoi d'un seul input via form post ainsi que la récéption de ce dernier?
+- **Réponse retenue** :  On créer un endpoint qu'on met dans action et on récupère par $_POST en faisant bien attention à utiliser le bon name mentionné dans le formulaire pour un input
+- **Réponse rejetée ou modifiée** :  
+- **Vérification effectuée** :  Test et affichage dans le endpoint donné
+- **Apprentissage** : Il n' y a aucun import, on utilise juste les $_POST et $_GET
+
+Échange n° 4
+
+- **Partie / niveau** :  Partie 3, Niveau 2
+- **Essai seul avant le prompt** :  Demande de l'utilité de la validation côté serveur si il y a déjà la validation côté client
+- **Prompt envoyé** :  Comment se pourrait-il que l'on ait besoin des validations côté serveur si l'on a déjà les required côté client?
+- **Réponse retenue** :  Un utilisateur peut envoyer directement une requête POST sans passer par ton formulaire HTML et required peut être supprimé côté client.
+- **Réponse rejetée ou modifiée** :  
+- **Vérification effectuée** :  Test en inspection dans le navigateur et envoi de la requête
+- **Apprentissage** : Il est toujours conseillé d'avoir une validation côté serveur
+
 
 ---
 
