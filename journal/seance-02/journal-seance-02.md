@@ -5,7 +5,7 @@
 | **Numéro ETU** | ETU001803 |
 | **Nom et prénom** | RAFANOMEZANTSOA Johan Kaël |
 | **Date** | 22/12/2026 |
-| **Durée réelle** | 22h10 - 00h25 ->   |
+| **Durée réelle** | 22h10 - 00h25 -> 11h30 - 13h -> 15h - 16h30   |
 | **Dépôt public** | https://github.com/JohanKael/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
 | **Dernier commit** |  |
@@ -35,7 +35,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |  | 2 | Remplacement des tableaux statiques  par des tableaux dynamiques et complétion des trous. Ajout des pastilles de couleur selon l'état et un message lorsque la liste est vide  | Difficulté sur la façon d'écrire les conditions en PHP | Demande à l'IA sur comment on écrit les conditions sur PHP |
 |  | 3 | Complétion du cahier de charges. Test de formulaire vide et input invalide. Vérification de changement d'état d'emprunt. Test d'emprunt de matériel déjà emprunté fait.   | Difficulté sur le  display des valeurs saisies même après l'apparition d'erreur  | Il suffit d'échapper la value de $_POST   |
 |  | 4 | Complétion du cahier de charges. Modification de la redirection dans formulaire.php fait.  |  |  |
-|  | 5 |  |  |  |
+|  | 5 | Factorisation des headers et footers dans différents pages et intégration de ces dernières dans toutes les pages avec un titre de page différent | Syntaxe d'intégration oublié | Demande à l'IA comment intégrer une portion de page dynamique dans une autre page |
 |  | 6 |  |  |  |
 |  | 7 |  |  |  |
 
@@ -55,7 +55,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse :
+> Réponse : 42 lignes * 4 pages. Include c'est pour inclure un fichier facultatif dont la présence n'est pas nécessaire pour permettre au code de compiler et require représente un ou plusieurs fichiers nécessaires aux fonctionnements de l'application. C'est fragile car les pages deviennent interdépendantes-certaines variables sont affichées dans d'autres pages et sans cela la page ne montrent aucune information.
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
@@ -139,6 +139,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée** :  
 - **Vérification effectuée** :  Test en inspection dans le navigateur et envoi de la requête
 - **Apprentissage** : Il est toujours conseillé d'avoir une validation côté serveur
+
+### Échange n° 5
+
+- **Partie / niveau** :  Partie 5, Niveau 2
+- **Essai seul avant le prompt** :  Erreur syntaxique php lors de la création des footer et header
+- **Prompt envoyé** :  Comment les headers et footers dynamiques sur php brute sont fait? 
+- **Réponse retenue** :  On crée des fichiers footer et header, on les require_once dans les fichiers les utilisant pour que la page ne soit pas généré si elles manquent. On peut aussi avoir des titres dynamiques.
+- **Réponse rejetée ou modifiée** :  
+- **Vérification effectuée** :  Débug dans l'IDE et vérification dans le navigateur.
+- **Apprentissage** : Il suffit de factoriser le code et de les appeller en php en require_once
 
 
 ---
