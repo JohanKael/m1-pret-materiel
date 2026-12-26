@@ -306,6 +306,8 @@ function action_enregistrer(): void
 
         $pdo->commit();
 
+        definir_message('Prêt enregistré avec succès.');
+
         rediriger('/equipements/' . $idEquipement);
 
     } catch (PDOException $e) {
@@ -398,6 +400,8 @@ function action_retour(int $id): void
         }
 
         $pdo->commit();
+
+        definir_message('Retour enregistré avec succès.');
 
         rediriger('/equipements/' . $pret['equipement_id']);
 

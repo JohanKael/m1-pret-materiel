@@ -5,7 +5,7 @@
 | **Numéro ETU** | ETU001803 |
 | **Nom et prénom** | RAFANOMEZANTSOA Johan Kaël |
 | **Date** | 26/12/26 |
-| **Durée réelle** | 16h30  - 17h25 -> 18h - 20h ->  21h - |
+| **Durée réelle** | 5h15 |
 | **Dépôt public** | https://github.com/JohanKael/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
 | **Dernier commit** | |
@@ -38,8 +38,8 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | | 2 | Complétion des trous, création des actions provisoires, test curl fait| | |
 | | 3 | Déplacement du code page par page. Suppression des anciens fichiers. Mise à jour de init.php| Définition exacte des classes dans le cahier de charge| Demande à l'IA d'expliquer et comment pourrait marcher chaque classe|
 | | 4 | Test des url fait| | |
-| | 5 | | | |
-| | 6 | | | |
+| | 5 | Test de pret.sqlite dans public fait| | |
+| | 6 | Utiliisation de session php pour la confirmation d'un prêt| Syntaxe oublié| Demande à l'IA comment marche les sessions sur php|
 
 ### Questions posées par le TP
 
@@ -57,7 +57,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
-> Réponse :
+> Réponse : Les fichiers de configuration, mot de passe et bdd ne doivent pas être exposés publiquements car cela pourrait présenter un risque majeur pour la protection des données des utilisateurs
 
 ---
 
@@ -112,13 +112,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 3
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
+- **Partie / niveau** : Partie 6, Niveau 3
+- **Essai seul avant le prompt (durée, résultat)** : Documentation(durée 5min). Résultat: syntaxe mémorisé
+- **Prompt envoyé** : Comment on utilise une session pour afficher un message qui peut disparaître après?
+- **Réponse retenue (résumé)** : La session timer ne comprend pas de timer, alors il faut juste l'implémenter avant une redirection
 - **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Vérification effectuée (documentation, test, relecture du code)** : Implémentation dans le code, test sur emprunt et retour d'équipements dans la navigateur
+- **Apprentissage (une phrase, avec vos mots)** : Il suffit juste de start une session, stocké le message que l'on veut passer, l'afficher avant une redirection et ensuite l'unset
 
 
 
@@ -136,8 +136,8 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
+- **Défi choisi** (A, B, C ou D) : B. Message de confirmation
+- **Démarche suivie** : Documentation sur les sessions php. Demande à l'IA si il existe un moyen de l'afficher et après de le faire disparaître. Il n'y en a pas, on start et on unset ou on destroy. Implémentation du code. Test d'emprunt et de retour dans le navigateur
 - **Résultat** (captures dans `journal/seance-03/captures/`) :
 - **Limites constatées** :
 
@@ -147,60 +147,61 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Définissez le point d'entrée unique et indiquez le problème de la séance 2 qu'il résout**
 
-> 
+> Le point d'entrée unique est index.php se trouvant dans le dossier public. C'est de là et de là qu'on accède à l'application. Le problème qu'il résout est que les autres pages, surtout ceux privés ne sont pas accessibles directement via la méthode GET
 
 **2. Pourquoi `public/` est-il le seul dossier exposé par le serveur ?**
 
-> 
+> public/ est le seul dossier exposé par le serveur pour protéger les pages privés qui ne doivent pas être accessibles directement aux utilisateurs
 
 **3. Que contient `$_SERVER['REQUEST_URI']` et comment isole-t-on le chemin ?**
 
-> 
+> Le $_SERVER['REQUEST_URI'] contient l'URI qui contient à la fois le chemin et les paramètres indispensables pour certaines pages. On isole le chemin en parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH)
 
 **4. Quelle différence entre une erreur 404 et une erreur 405 ?**
 
-> 
+> L'erreur 404 signifie que cette ressource n'existe pas de l'erreur 405 signifie que l'accès à cette ressource pour cette méthode n'est pas possible
 
 **5. Quel est le rôle de `ob_start()` et `ob_get_clean()` dans la fonction `vue()` ?**
 
-> 
+> ob_start commence la mise en mémoire tampon de la sortie PHP et ob_get_clean reçoit le contenu sous forme de caractères et vide et ferme le tampon.
 
 **6. Deux défauts de l'organisation actuelle (fonctions globales, SQL dans les actions...)**
 
-> 
+> 1. Centralisation de toutes les fonctions dans action.php au lieu de décentralisation des actions et services ainsi que les appels dans la base de données dans des directory bien distincts
+> 2. Certaines fonctions et composants sont encore interdépendants
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
+- **Une notion maintenant claire** : La conception d'un framework php
+- **Une notion encore floue** : 
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Part du travail assistée par l'IA** (estimation en %) : 50%
 - **Trois limites de mon code actuel (pour la séance 4)** :
-  1.
-  2.
-  3.
-- **Question à poser en début de séance 4** :
+  1.Manque de répartition des tâches 
+  2.Fonctions interdépendantes
+  3.Protection des futur fichiers
+- **Question à poser en début de séance 4** : 
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☐ |
-| Écrire une expression régulière simple | ☐ | ☐ | ☐ | ☐ |
-| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | ☐ |
-| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ☐ |
+| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☒ |
+| Écrire une expression régulière simple | ☐ | ☐ | ☐ | ☒ |
+| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☒ |
+| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☒ | ☐ |
+| Notions de sécurité d'un serveur web | ☐ | ☐ | ☒ | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
-- [ ] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-03/` du dépôt public
-- [ ] Captures dans `journal/seance-03/captures/`
-- [ ] Sources placées dans `seance-03/`, commits poussés
-- [ ] Tag `seance-03` créé et poussé
+- [x] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
+- [x] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-03/` du dépôt public
+- [x] Captures dans `journal/seance-03/captures/`
+- [x] Sources placées dans `seance-03/`, commits poussés
+- [x] Tag `seance-03` créé et poussé

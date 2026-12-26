@@ -2,6 +2,8 @@
 
 require_once __DIR__ . '/../src/config.php';
 
+session_start();
+
 require_once RACINE . '/src/db.php';
 require_once RACINE . '/src/helpers.php';
 require_once RACINE . '/src/actions.php';

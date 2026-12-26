@@ -70,3 +70,31 @@ function erreur(int $code, string $message): void
 }
 
 
+
+
+function definir_message(string $message): void
+{
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+
+    $_SESSION['flash'] = $message;
+}
+
+
+
+
+function recuperer_message(): ?string
+{
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+
+    $message = $_SESSION['flash'] ?? null;
+
+    unset($_SESSION['flash']);
+
+    return $message;
+}
+
+

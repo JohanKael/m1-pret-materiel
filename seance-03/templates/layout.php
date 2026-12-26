@@ -63,6 +63,12 @@
 
     <?= $contenu ?>
 
+    <?php if ($message = recuperer_message()): ?>
+        <div class="alert alert-success" role="alert">
+            <?= e($message) ?>
+        </div>
+    <?php endif; ?>
+
     <footer class="text-center text-secondary border-top mt-4 pt-3">
         <p class="mb-0 fs-6 fw-lighter">© 2026 ITUniversity</p>
     </footer>
