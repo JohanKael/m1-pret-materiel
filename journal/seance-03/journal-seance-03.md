@@ -35,7 +35,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | | 1 | Observation de la requête, isolation du chemin demandé, configuration et connexion fait | Je ne savais pas quoi mettre en tant que deuxième paramètres de la racine et du dbfile | Demande à l'IA ce qu'est la variable RACINE et DB_FILE ainsi que leur utilités |
-| | 2 | | | |
+| | 2 | Complétion des trous, création des actions provisoires, test curl fait| | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -49,7 +49,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
-> Réponse :
+> Réponse : Cela permet de transmettre les éléments d'un tableau comme arguments individuels d'une fonction. Distinger 404 et 405 permet de savoir si une ressource existe(404) ou si une méthode spécifique ne peut être fait sur cette ressource(405). Il est essentiel de les convertir car les valeurs capturées par preg_match sont des chaînes de caractères
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
@@ -65,9 +65,9 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | URI: /, Chemin: /, Requête: | |
-| `GET /equipements/` | URI: /equipements, Chemin: /equipements, Requête: | |
-| `GET /equipements/3?q=x` | URI: /equipements/3?q=x, Chemin: /equipements/3, Requête: q=x | |
+| `GET /` |  | |
+| `GET /equipements/` |  | |
+| `GET /equipements/3?q=x` |  | |
 | `GET /equipements/999` | | |
 | `GET /equipements/abc` | | |
 | `POST /equipements` | | |
