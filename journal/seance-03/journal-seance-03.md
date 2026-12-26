@@ -37,7 +37,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | | 1 | Observation de la requête, isolation du chemin demandé, configuration et connexion fait | Je ne savais pas quoi mettre en tant que deuxième paramètres de la racine et du dbfile | Demande à l'IA ce qu'est la variable RACINE et DB_FILE ainsi que leur utilités |
 | | 2 | Complétion des trous, création des actions provisoires, test curl fait| | |
 | | 3 | Déplacement du code page par page. Suppression des anciens fichiers. Mise à jour de init.php| Définition exacte des classes dans le cahier de charge| Demande à l'IA d'expliquer et comment pourrait marcher chaque classe|
-| | 4 | | | |
+| | 4 | Test des url fait| | |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -65,24 +65,24 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | Page d'accueil | |
-| `GET /equipements/` | La liste des équipements | |
-| `GET /equipements/3?q=x` | Détail de l'équipement ayant l'id 3 | |
-| `GET /equipements/999` | Montre un message d'erreur 404| |
-| `GET /equipements/abc` | Montre un message d'erreur 404| |
-| `POST /equipements` | Montre un message d'erreur 405| |
-| `GET /prets/3/retour` | Montre un message d'erreur 405| |
-| `POST /prets/3/retour` (prêt déjà rendu) | Montre un message d'erreur 409| |
-| `GET /index.php` | Montre un message d'erreur 404| |
+| `GET /` | Page d'accueil | Oui|
+| `GET /equipements/` | La liste des équipements | Oui|
+| `GET /equipements/3?q=x` | Détail de l'équipement ayant l'id 3 | Oui|
+| `GET /equipements/999` | Montre un message d'erreur 404| Oui|
+| `GET /equipements/abc` | Montre un message d'erreur 404| Oui|
+| `POST /equipements` | Montre un message d'erreur 405| Oui|
+| `GET /prets/3/retour` | Montre un message d'erreur 405| Oui|
+| `POST /prets/3/retour` (prêt déjà rendu) | Montre un message d'erreur 409| Oui|
+| `GET /index.php` | Montre un message d'erreur 404| Oui|
 
 ---
 
 ## 4. Expérience de la partie 5 : exposer la base
 
-- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** :
-- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** :
-- **Explication du risque** :
-- **Règle d'architecture retenue** :
+- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** : localhost:8000/pret.sqlite. Résultat obtenu: On peut télécharger la base de donnée. Code obtenu: 200
+- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** : code obtenu 404 pour /src/db.php, /templates/layout.php. /data/pret.sqlite
+- **Explication du risque** :placer la base de données dans public/ permet à n'importe quel visiteur de la télécharger et d'accéder aux données qu'elle contient.
+- **Règle d'architecture retenue** : seuls les fichiers accessibles publiquement comme les CSS, images etc doivent être placés dans public/
 
 ---
 
