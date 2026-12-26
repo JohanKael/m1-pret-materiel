@@ -5,7 +5,7 @@
 | **Numéro ETU** | ETU001803 |
 | **Nom et prénom** | RAFANOMEZANTSOA Johan Kaël |
 | **Date** | 26/12/26 |
-| **Durée réelle** | 16h30  - 17h25 -> |
+| **Durée réelle** | 16h30  - 17h25 -> 18h - 20h ->  21h - |
 | **Dépôt public** | https://github.com/JohanKael/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
 | **Dernier commit** | |
@@ -36,7 +36,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 |---|---|---|---|---|
 | | 1 | Observation de la requête, isolation du chemin demandé, configuration et connexion fait | Je ne savais pas quoi mettre en tant que deuxième paramètres de la racine et du dbfile | Demande à l'IA ce qu'est la variable RACINE et DB_FILE ainsi que leur utilités |
 | | 2 | Complétion des trous, création des actions provisoires, test curl fait| | |
-| | 3 | | | |
+| | 3 | Déplacement du code page par page. Suppression des anciens fichiers. Mise à jour de init.php| Définition exacte des classes dans le cahier de charge| Demande à l'IA d'expliquer et comment pourrait marcher chaque classe|
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -53,7 +53,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
-> Réponse :
+> Réponse : Seulement le fichier index.php. Les anciennes pages contenait tout: les redirections, les requêtes, les logiques métiers ainsi que les structures html communes.
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 

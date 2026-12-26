@@ -1,62 +1,23 @@
-<?php
+<main class="py-5 d-flex flex-column justify-content-center">
+    <h1>Le nombre d'équipements par état</h1>
 
-    require __DIR__ . '/inc/db.php';
+    <div class="d-flex flex-column gap-3 mt-3">
 
-    $pdo=connecter(); 
+        <?php foreach ($resultats as $etat): ?>
 
-    $stmt = $pdo->prepare("
-        SELECT 
-            etat,
-            count(etat) as nombre_par_etat 
-        FROM 
-            equipements 
-        GROUP BY etat;
-    ");
-    
-    $stmt->execute();
+            <div class="d-flex align-items-center gap-2">
 
-    $resultats = $stmt->fetchAll();
-?>
+                <p class="badge rounded-pill mb-0 <?= e(classe_etat($etat['etat'])) ?>">
+                    <?= e($etat['etat']) ?>
+                </p>
 
-    <?php
+                <p class="mb-0 fw-bold">
+                    <?= e((string) $etat['nombre_par_etat']) ?>
+                </p>
 
-        $titre = 'Accueil';
-        $pageActive = 'accueil';
+            </div>
 
-        require __DIR__ . '/inc/header.php';
+        <?php endforeach; ?>
 
-    ?>
-
-    <main class="py-5 d-flex flex-column justify-content-center">
-        <h1>Le nombre d'équipements par état</h1>
-
-        <div class="d-flex flex-column gap-3 mt-3">
-
-            <?php foreach ($resultats as $etat): ?>
-
-                <div class="d-flex align-items-center gap-2">
-
-                    <p class="badge rounded-pill mb-0
-                        <?php if ($etat['etat'] === 'Disponible'): ?>
-                            text-bg-success
-                        <?php elseif ($etat['etat'] === 'En panne'): ?>
-                            text-bg-danger
-                        <?php elseif ($etat['etat'] === 'Prêté'): ?>
-                            text-bg-warning
-                        <?php endif; ?>
-                    ">
-                        <?= e($etat['etat']) ?>
-                    </p>
-
-                    <p class="mb-0 fw-bold">
-                        <?= e($etat['nombre_par_etat']) ?>
-                    </p>
-
-                </div>
-
-            <?php endforeach; ?>
-
-        </div>
-    </main>
-
-    <?php require_once __DIR__ . '/inc/footer.php'; ?>
+    </div>
+</main>
