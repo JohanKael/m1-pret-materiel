@@ -65,15 +65,15 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` |  | |
-| `GET /equipements/` |  | |
-| `GET /equipements/3?q=x` |  | |
-| `GET /equipements/999` | | |
-| `GET /equipements/abc` | | |
-| `POST /equipements` | | |
-| `GET /prets/3/retour` | | |
-| `POST /prets/3/retour` (prêt déjà rendu) | | |
-| `GET /index.php` | | |
+| `GET /` | Page d'accueil | |
+| `GET /equipements/` | La liste des équipements | |
+| `GET /equipements/3?q=x` | Détail de l'équipement ayant l'id 3 | |
+| `GET /equipements/999` | Montre un message d'erreur 404| |
+| `GET /equipements/abc` | Montre un message d'erreur 404| |
+| `POST /equipements` | Montre un message d'erreur 405| |
+| `GET /prets/3/retour` | Montre un message d'erreur 405| |
+| `POST /prets/3/retour` (prêt déjà rendu) | Montre un message d'erreur 409| |
+| `GET /index.php` | Montre un message d'erreur 404| |
 
 ---
 

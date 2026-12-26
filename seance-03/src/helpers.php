@@ -65,6 +65,8 @@ function erreur(int $code, string $message): void
         'message' => $message,
         'code' => $code,
     ], 'Erreur ' . $code);
+
+    exit;
 }
 
 
