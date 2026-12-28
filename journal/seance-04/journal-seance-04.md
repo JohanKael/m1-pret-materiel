@@ -37,7 +37,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | 1h | 1 | Complétion des trous. Création des méthodes | | |
 | 1h| 2 | Complétion des trous. Création du contenu de Request.php et changement de la fonction repartir pour prendre new Request en tant que paramètre. Test avec essai.php| | |
 | 2h| 3 | Création des fonctions selon le cahier de charge et suppression des fichiers src et templates| Adaptation du code en entier(chronophage)| |
-| | 4 | | | |
+| 1h| 4 | Test des modèles sans navigateur| | |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -57,7 +57,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
-> Réponse :
+> Réponse : On ne peut pas tester ainsi les vues, routages etc car il faut configurer d'autres environnement adéquat pour ces tests car ici on teste juste les modèles en accédant à la base de donnée, ce qui est un environnement favorable pour ce genre de test.
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
@@ -129,7 +129,25 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée (documentation, test, relecture du code)** : 
 - **Apprentissage (une phrase, avec vos mots)** : C'est une fonction qui enregistre un mécanisme permettant à PHP de retrouver et de charger automatiquement le fichier correspondant à une classe lorsqu'elle est utilisée
 
+### Échange n° 5
 
+- **Partie / niveau** : Partie 4, Niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : 
+- **Prompt envoyé** : Peut on copier un fichier sqlite pour faire un test à part?
+- **Réponse retenue (résumé)** : Oui on peut copier le fichier pour un test
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** : Changement temporaire du fichier sqlite
+- **Apprentissage (une phrase, avec vos mots)** : Oui il est possible de faire une copie ou de générer un fichier sqlite temporaire
+
+### Échange n° 6
+
+- **Partie / niveau** : Partie 4, Niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : 
+- **Prompt envoyé** : Que pourrait être un exemple de code de sortie non nul dans le test que je fais? Et comment supprimer la base temporaire automatiquement et non manuellement après le test?
+- **Réponse retenue (résumé)** : On peut ajouter des variables de réussites et d'echec que l'on incrementera au fur et à mesure et exit le nombre d'echec en 1 qui signifiera qu'il y a eu des erreurs si on exit(1). Il suffit juste d'unlink le DB_FILE
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** : Ajout des code de sortie non nul et d'unlink pour le DB_FILE
+- **Apprentissage (une phrase, avec vos mots)** : On utilise des incrémentations que l'on va exit. Et pour supprimer automatiquement le fichier, on utilise unlink DB_FILE
 
 ---
 

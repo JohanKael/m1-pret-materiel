@@ -86,6 +86,20 @@ class Pret
             || $idEquipement <= 0
         ) {
             $erreurs[] = "Veuillez sélectionner un équipement valide.";
+        } else {
+            $stmt = Database::connexion()->prepare("
+            SELECT etat
+            FROM equipements
+            WHERE id = :id
+        ");
+
+            $stmt->execute([':id' => $idEquipement]);
+
+            $etat = $stmt->fetchColumn();
+
+            if ($etat !== 'Disponible') {
+                $erreurs[] = "Cet équipement n'existe pas ou n'est pas disponible.";
+            }
         }
 
         return $erreurs;
