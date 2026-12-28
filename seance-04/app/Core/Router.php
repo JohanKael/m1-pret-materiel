@@ -19,6 +19,7 @@ class Router
         $chemin_connu = false;
 
         foreach ($this->routes as [$methode_route, $motif, $action]) {
+
             if (preg_match($motif, $chemin, $trouve) !== 1) {
                 continue;
             }
@@ -29,15 +30,25 @@ class Router
                 continue;
             }
 
+            [$classe, $methode_controleur] = $action;
+
             array_shift($trouve);
-            $action(...array_map('intval', $trouve));
+
+            $parametres = array_map('intval', $trouve);
+
+            $controleur = new $classe($request);
+
+            $controleur->$methode_controleur(...$parametres);
+
             return;
         }
 
         if ($chemin_connu) {
-            erreur(405, 'Méthode non autorisée pour cette adresse.');
+            $controleur = new Controller($request);
+            $controleur->erreur(405, 'Méthode non autorisée pour cette adresse.');
         }
 
-        erreur(404, 'Page introuvable.');
+        $controleur = new Controller($request);
+        $controleur->erreur(404, 'Page introuvable.');
     }
 }

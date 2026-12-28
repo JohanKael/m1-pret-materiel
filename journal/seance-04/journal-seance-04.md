@@ -36,7 +36,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 |---|---|---|---|---|
 | 1h | 1 | Complétion des trous. Création des méthodes | | |
 | 1h| 2 | Complétion des trous. Création du contenu de Request.php et changement de la fonction repartir pour prendre new Request en tant que paramètre. Test avec essai.php| | |
-| | 3 | | | |
+| 2h| 3 | Création des fonctions selon le cahier de charge et suppression des fichiers src et templates| Adaptation du code en entier(chronophage)| |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -53,7 +53,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
-> Réponse :
+> Réponse : Elle est publique pour que les autres controlleurs qui extends Controller puissent l'utiliser. Ce que l'on gagne dans le regroupement des validations dans le modèle est la centralisation des méthodes dans un fichier précis.
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 

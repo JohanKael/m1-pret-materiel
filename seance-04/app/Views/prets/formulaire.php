@@ -1,4 +1,3 @@
-
 <main class="py-5 d-flex flex-column justify-content-center">
 
     <h2 class="mb-3">Nouveau prêt</h2>
@@ -15,7 +14,7 @@
                 type="text"
                 id="emprunteur"
                 name="emprunteur"
-                value="<?= e($valeurs['emprunteur']) ?>"
+                value="<?= e($valeurs['emprunteur'] ?? '') ?>"
                 required
             >
         </div>
@@ -28,7 +27,7 @@
                 type="email"
                 id="email"
                 name="email"
-                value="<?= e($valeurs['email']) ?>"
+                value="<?= e($valeurs['email'] ?? '') ?>"
                 required
             >
         </div>
@@ -61,7 +60,7 @@
 
                         <option
                             value="<?= (int) $eq['id'] ?>"
-                            <?= $idSelection === (int) $eq['id'] ? 'selected' : '' ?>
+                            <?= (int) ($valeurs['equipement'] ?? 0) === (int) $eq['id'] ? 'selected' : '' ?>
                         >
                             <?= e($eq['designation']) ?>
                         </option>
@@ -85,7 +84,7 @@
                     type="date"
                     id="date_sortie"
                     name="date_sortie"
-                    value="<?= e($valeurs['date_sortie']) ?>"
+                    value="<?= e($valeurs['date_sortie'] ?? '') ?>"
                     required
                 >
             </div>
@@ -100,7 +99,7 @@
                     type="date"
                     id="date_retour"
                     name="date_retour"
-                    value="<?= e($valeurs['date_retour']) ?>"
+                    value="<?= e($valeurs['date_retour'] ?? '') ?>"
                     required
                 >
             </div>
@@ -117,7 +116,7 @@
                 name="remarques"
                 rows="3"
                 class="form-control"
-            ><?= e($valeurs['remarques']) ?></textarea>
+            ><?= e($valeurs['remarques'] ?? '') ?></textarea>
         </div>
 
         <div class="d-grid gap-2">

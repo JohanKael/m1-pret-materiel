@@ -51,19 +51,21 @@ class Equipement
     public static function decompte(): array
     {
         $sql = "
-            SELECT etat, COUNT(e.id) AS nombre_etat
-            FROM (
-                SELECT 'Disponible' AS etat
-                UNION ALL
-                SELECT 'Prêté'
-                UNION ALL
-                SELECT 'En panne'
-            ) AS etats
-            LEFT JOIN equipements e ON e.etat = etats.etat
-            GROUP BY etats.etat
-        ";
+        SELECT etats.etat, COUNT(e.id) AS nombre_etat
+        FROM (
+            SELECT 'Disponible' AS etat
+            UNION ALL
+            SELECT 'Prêté'
+            UNION ALL
+            SELECT 'En panne'
+        ) AS etats
+        LEFT JOIN equipements e ON e.etat = etats.etat
+        GROUP BY etats.etat
+    ";
+
         $stmt = Database::connexion()->prepare($sql);
         $stmt->execute();
+
         return $stmt->fetchAll();
     }
 }

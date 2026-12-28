@@ -8,8 +8,7 @@
                     name="q"
                     class="form-control"
                     placeholder="Rechercher par désignation..."
-                    value="<?= e($q) ?>"
-                >
+                    value="<?= e($recherche ?? '') ?>">
             </div>
 
             <div class="col-auto">
@@ -67,8 +66,7 @@
                             <td>
                                 <a
                                     class="border border-primary p-1 rounded link-underline link-underline-opacity-0"
-                                    href="<?= e(url('/equipements/' . (int) $eq['id'])) ?>"
-                                >
+                                    href="<?= e(url('/equipements/' . (int) $eq['id'])) ?>">
                                     Voir
                                 </a>
                             </td>

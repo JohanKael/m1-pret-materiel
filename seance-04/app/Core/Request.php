@@ -11,6 +11,18 @@ class Request
 
     public function chemin(): string
     {
-        return parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+        $chemin = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+        $chemin = rtrim($chemin, '/');
+        return $chemin === '' ? '/' : $chemin;
+    }
+
+    public function get(string $cle): string
+    {
+        return trim($_GET[$cle] ?? '');
+    }
+
+    public function post(string $cle): string
+    {
+        return trim($_POST[$cle] ?? '');
     }
 }

@@ -3,7 +3,7 @@
 
     <div class="d-flex flex-column gap-3 mt-3">
 
-        <?php foreach ($resultats as $etat): ?>
+        <?php foreach (($statistiques ?? []) as $etat): ?>
 
             <div class="d-flex align-items-center gap-2">
 
@@ -12,7 +12,7 @@
                 </p>
 
                 <p class="mb-0 fw-bold">
-                    <?= e((string) $etat['nombre_par_etat']) ?>
+                    <?= e((string) $etat['nombre_etat']) ?>
                 </p>
 
             </div>
