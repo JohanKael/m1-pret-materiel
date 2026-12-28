@@ -1,17 +1,10 @@
 <?php
+require __DIR__ . '/../config/config.php';
+require RACINE . '/app/autoload.php';
+require RACINE . '/app/helpers.php';
 
-require_once __DIR__ . '/../src/config.php';
+use App\Core\Request;
+use App\Core\Router;
 
-session_start();
-
-require_once RACINE . '/src/db.php';
-require_once RACINE . '/src/helpers.php';
-require_once RACINE . '/src/actions.php';
-require_once RACINE . '/src/router.php';
-
-$methode = $_SERVER['REQUEST_METHOD'];
-$chemin = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-
-$routes = require RACINE . '/src/routes.php';
-
-repartir($methode, $chemin, $routes);
+$routeur = new Router(require RACINE . '/config/routes.php');
+$routeur->repartir(new Request());

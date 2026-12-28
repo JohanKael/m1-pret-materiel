@@ -5,7 +5,7 @@
 | **Numéro ETU** | ETU001803 |
 | **Nom et prénom** | RAFANOMEZANTSOA Johan Kaël |
 | **Date** | 28/12/26 |
-| **Durée réelle** | 10h30-|
+| **Durée réelle** | |
 | **Dépôt public** | https://github.com/JohanKael/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
 | **Dernier commit** | |
@@ -34,8 +34,8 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | Complétion des trous. Création des méthodes | | |
-| | 2 | | | |
+| 1h | 1 | Complétion des trous. Création des méthodes | | |
+| 1h| 2 | Complétion des trous. Création du contenu de Request.php et changement de la fonction repartir pour prendre new Request en tant que paramètre. Test avec essai.php| | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -49,7 +49,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
-> Réponse :
+> Réponse : PHP appelle la fonction du chargeur quand une classe est utilisée mais qu'elle n'a pas encore été chargée. Si le nom du fichier ne correspond pas au nom de la classe, cela montre un erreur du type Fatal Error:Uncaught Error
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
@@ -119,6 +119,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée (documentation, test, relecture du code)** : Ajustement dans le code
 - **Apprentissage (une phrase, avec vos mots)** : On peut l'éxecuter dans la requête dans ce cas de figure et non côté backend en if else car on ne récupère pas une ligne mais seulement voir si il existe une ligne ou non
 
+### Échange n° 4
+
+- **Partie / niveau** : Partie 2, Niveau 1
+- **Essai seul avant le prompt (durée, résultat)** : 
+- **Prompt envoyé** : Explique-moi de la manière la plus brief et simple ce que fait le spl_autoload_register? Si possible, utilise-le avec une figure dans le monde réelle
+- **Réponse retenue (résumé)** : Le spl_autoload_register est comme un staff dans une bibliothèque à qui tu demandes un livre intitulé "X", la personne cherche dans le rayon où le livre est rangé et te le rapporte automatiquement
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** : 
+- **Apprentissage (une phrase, avec vos mots)** : C'est une fonction qui enregistre un mécanisme permettant à PHP de retrouver et de charger automatiquement le fichier correspondant à une classe lorsqu'elle est utilisée
+
 
 
 ---
@@ -129,7 +139,7 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| Error: Undefined type 'App\Core\Request'.| La classe Request n'a pas encore été défini| Création de la classe Request et de ses fonctions nécessaires pour la fonction repartir du Router | |
 
 ---
 
