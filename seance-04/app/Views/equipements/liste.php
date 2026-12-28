@@ -82,4 +82,8 @@
         </table>
     </div>
 
+    <a href="<?= e(url('/prets/retards')) ?>">
+        Liste des prêts en retard >
+    </a>
+
 </main>

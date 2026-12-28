@@ -61,7 +61,7 @@
         </nav>
     </header>
 
-    <?= $contenu ?>
+    <?= $contenu ?? '' ?>
 
     <?php if ($message = recuperer_message()): ?>
         <div class="alert alert-success" role="alert">

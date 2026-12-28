@@ -123,4 +123,15 @@ class PretController extends Controller
             );
         }
     }
+
+    public function retards(): void
+    {
+        $prets = Pret::enRetard();
+
+        $this->vue('prets/retards', [
+            'prets' => $prets,
+            'Prêts en retard'
+        ]);
+    }
+
 }

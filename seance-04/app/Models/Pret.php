@@ -248,4 +248,28 @@ class Pret
             throw $e;
         }
     }
+
+    public static function enRetard(): array
+    {
+        $pdo = Database::connexion();
+
+        $stmt = $pdo->prepare("
+        SELECT
+            prets.*,
+            equipements.reference,
+            equipements.designation
+        FROM prets
+        INNER JOIN equipements
+            ON equipements.id = prets.equipement_id
+        WHERE prets.date_retour_effective IS NULL
+          AND prets.date_retour_prevue < :aujourdhui
+        ORDER BY prets.date_retour_prevue ASC
+    ");
+
+        $stmt->execute([
+            ':aujourdhui' => date('Y-m-d'),
+        ]);
+
+        return $stmt->fetchAll();
+    }
 }

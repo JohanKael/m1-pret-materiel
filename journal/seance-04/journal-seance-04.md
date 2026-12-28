@@ -5,7 +5,7 @@
 | **Numéro ETU** | ETU001803 |
 | **Nom et prénom** | RAFANOMEZANTSOA Johan Kaël |
 | **Date** | 28/12/26 |
-| **Durée réelle** | |
+| **Durée réelle** | 6h15|
 | **Dépôt public** | https://github.com/JohanKael/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
 | **Dernier commit** | |
@@ -39,7 +39,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | 2h| 3 | Création des fonctions selon le cahier de charge et suppression des fichiers src et templates| Adaptation du code en entier(chronophage)| |
 | 1h| 4 | Test des modèles sans navigateur| | |
 | 30mn| 5 | Modification des contraintes et test grep | | |
-| | 6 | | | |
+| 45mn| 6 | Ajout de Pret::enRetard()| | |
 
 ### Questions posées par le TP
 
@@ -171,9 +171,9 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-04/captures/`) :
+- **Défi choisi** (A, B, C ou D) : B
+- **Démarche suivie** : Création de la méthode dans models, création de la méthode enRetard dans le controlleur, ajout de routes dans routes.php et création de la page Views pour displays la liste des retards de retour de prêt
+- **Résultat** (captures dans `journal/seance-04/captures/`) : Fait
 - **Limites constatées** :
 
 ---
@@ -182,60 +182,61 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Rôle du modèle, de la vue et du contrôleur, en une phrase chacun**
 
-> 
+>  Le modèle est pour l'accès à la base de donnée. La vue pour afficher les données venant de la base et le controlleur est le pont entre modèle et vue(collecte les données et choisit la vue et y envoie les données à afficher)
 
 **2. Deux règles de dépendance entre modèle, vue et contrôleur**
 
-> 
+> 1. Le controller dépend du modèle et de la vue tandis que le modèle et la vue non
+> 2. Le flux est toujours Controller -> Modèle -> Controller -> View
 
 **3. Rôle du chargeur automatique et association d'une classe à un fichier**
 
-> 
+>  Le chargeur automatique charge automatiquement les fichiers que l'on utilise mais qui n'ont pas encore été importé. L'association d'une classe à un fichier permet d'avoir une meilleure strucutre de code et une meilleure lisibilité
 
 **4. Pourquoi tester un modèle sans passer par le navigateur ?**
 
-> 
+>  Tester un modèle ne nécessite pas forcément un navigateur car elle accède directement à la base
 
 **5. Différence entre une méthode `static` et une méthode d'instance, avec un exemple de chaque dans l'application**
 
-> 
+> une méthode static est la méthode connexion de Database et une méthode d'instance est new Controller()
 
 **6. Deux limites de ce MVC fait maison**
 
-> 
-
+>  1. Manque de repository pour ne pas trop surcharger les modèles et controller
+>  2. Les tests sont juste limitées au modèles
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
+- **Une notion maintenant claire** : chargeur automatique
 - **Une notion encore floue** :
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Part du travail assistée par l'IA** (estimation en %) : 40%
 - **Trois éléments de code écrits à la main qu'une bibliothèque pourrait fournir (pour la séance 5)** :
-  1.
-  2.
-  3.
+  1.Le routeur
+  2.Le chargeur automatique
+  3.La gestion des sessions
 - **Question à poser en début de séance 5** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☐ | ☐ |
-| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ☐ |
-| Écrire un test automatisé simple | ☐ | ☐ | ☐ | ☐ |
-| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☐ | ☐ |
+| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☐ | ☒ |
+| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☐ | ☒ |
+| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ☒ |
+| Écrire un test automatisé simple | ☐ | ☐ | ☐ | ☒ |
+| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☐ | ☒ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
-- [ ] Aucune requête SQL dans les contrôleurs et les vues, aucun HTML dans les modèles
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-04/` du dépôt public
-- [ ] Captures dans `journal/seance-04/captures/`
-- [ ] Sources placées dans `seance-04/`, commits poussés
+- [x] `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
+- [x] Aucune requête SQL dans les contrôleurs et les vues, aucun HTML dans les modèles
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-04/` du dépôt public
+- [x] Captures dans `journal/seance-04/captures/`
+- [x] Sources placées dans `seance-04/`, commits poussés
 - [ ] Tag `seance-04` créé et poussé

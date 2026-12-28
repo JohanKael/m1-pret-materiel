@@ -171,7 +171,7 @@ try {
     $message = $condition
         ? "enregistrer() crée le prêt et change l'état en Prêté."
         : "ID retourné : " . var_export($idEquipement, true)
-            . " ; état obtenu : " . var_export($etat, true);
+        . " ; état obtenu : " . var_export($etat, true);
 
     verifier($condition, $message);
 
@@ -207,15 +207,27 @@ try {
     $message = $condition
         ? "rendre() confirme le retour et remet l'équipement à Disponible."
         : "Résultat retourné : " . var_export($resultat, true)
-            . " ; état obtenu : " . var_export($etat, true);
+        . " ; état obtenu : " . var_export($etat, true);
 
     verifier($condition, $message);
 
+    // Test de prêt en retard
 
+    $pretsEnRetard = Pret::enRetard();
+
+    $condition = count($pretsEnRetard) === 1
+        && $pretsEnRetard[0]['emprunteur'] === 'Hery'
+        && $pretsEnRetard[0]['date_retour_effective'] === null;
+
+    $message = $condition
+        ? "enRetard() retourne uniquement les prêts non rendus dont la date est dépassée."
+        : "enRetard() ne retourne pas les prêts attendus.";
+
+    verifier($condition, $message);
+    
 } catch (Throwable $e) {
     echo "ERREUR : " . $e->getMessage() . "\n";
     $echecs++;
-
 } finally {
     if (isset($pdo)) {
         $pdo = null;
