@@ -38,7 +38,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | 1h| 2 | Complétion des trous. Création du contenu de Request.php et changement de la fonction repartir pour prendre new Request en tant que paramètre. Test avec essai.php| | |
 | 2h| 3 | Création des fonctions selon le cahier de charge et suppression des fichiers src et templates| Adaptation du code en entier(chronophage)| |
 | 1h| 4 | Test des modèles sans navigateur| | |
-| | 5 | | | |
+| 30mn| 5 | Modification des contraintes et test grep | | |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -61,7 +61,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
-> Réponse :
+> Réponse : On n'ajoute qu'un bout de code dans la fonction valider du Models/Pret.php. L'effort est minime car on trouve directement où se trouve ce fichier, contrairement à la séance 2 où l'on devait rechercher et où on se perdait des fois dans le code.
 
 ---
 
@@ -69,19 +69,27 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| Nombre de vérifications écrites et nombre réussies | | |
-| `grep -rn "Database" app/Controllers app/Views` | | |
-| `grep -rnE "echo|<html|<div" app/Models` | | |
-| `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | | |
-| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | | |
+| Nombre de vérifications écrites et nombre réussies | 10 vérifications écrites et 10 nombres réussis| Oui |
+| `grep -rn "Database" app/Controllers app/Views` | Rien | Oui |
+| `grep -rnE "echo|<html|<div" app/Models` | Rien | Oui |
+| `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | Rien | Oui |
+| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | Oui| Oui|
 
 ---
 
 ## 4. Expérience A de la partie 5 : modifier une règle de gestion
 
-- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** :
-- **Même modification dans la séance 2 : fichiers concernés** :
-- **Conclusion sur la séparation des responsabilités** :
+- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** : 
+- if (
+            $dateSortieValide
+            && $dateRetourValide
+            && $dateSortieObj->diff($dateRetourObj)->days > 14
+        ) {
+            $erreurs[] = "La durée du prêt ne peut pas dépasser 14 jours.";
+        }  
+  fichier modifié: Models/Pret.php
+- **Même modification dans la séance 2 : fichiers concernés** : Fichier concerné: formulaire.php(dans mon cas formulaire-pret.php car j'ai séparé le post action du formulaire dans un autre fichier)
+- **Conclusion sur la séparation des responsabilités** : C'est plus facile de trouver le code concerné
 
 ---
 

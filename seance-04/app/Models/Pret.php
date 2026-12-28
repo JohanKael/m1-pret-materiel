@@ -79,6 +79,14 @@ class Pret
             $erreurs[] = "La date de retour ne peut pas être antérieure à la date de sortie.";
         }
 
+        if (
+            $dateSortieValide
+            && $dateRetourValide
+            && $dateSortieObj->diff($dateRetourObj)->days > 14
+        ) {
+            $erreurs[] = "La durée du prêt ne peut pas dépasser 14 jours.";
+        }
+
         // Validation de l'équipement
         if (
             $idEquipement === false
