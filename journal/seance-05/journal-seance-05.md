@@ -39,7 +39,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | 15mn| 1 | Complétion d'autoload dans composer.json. Suppression de app/autoload.php. Test php tests/modeles.php| | |
 | 1h30| 2 | Configuration de point d'entrée. Configuration des routes selon Flight. Adaptation du code sans Controller| | |
 | 1h| 3 | Migration des contrôleurs à la fois| | |
-| | 4 | | | |
+| 25mn| 4 | Tableau de comparaison| | |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -77,6 +77,18 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | `php tests/modeles.php` | Réussites des tests| Oui|
 
 ---
+
+### 3.1 Tableau de comparaison - Partie 4, Niveau 2
+| **Fonction**                       | **Séance 4 (code écrit par vous)** | **Séance 5 (Flight)** | **Lignes de code supprimées (estimation)** |
+|------------------------------------|------------------------------------|-----------------------|--------------------------------------------|
+| Lecture de la méthode et du chemin | public function methode(): string<br>    {<br>        return $_SERVER['REQUEST_METHOD'];<br>    }<br><br>    public function chemin(): string<br>    {<br>        $chemin = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);<br>        $chemin = rtrim($chemin, '/');<br>        return $chemin === '' ? '/' : $chemin;<br>    }                                   | $chemin = Flight::request()->url;<br>$methode = Flight::request()->method;                      | 8                                           |
+| Correspondance des routes          | return [<br>    ['GET',  '#^/$#',                       [AccueilController::class, 'index']],<br>];                                   | Flight::route('GET /prets/retards', [PretController::class, 'retards']);                      | 2                                           |
+| Paramètres d'URL                   | preg_match($motif, $chemin, $trouve)<br>array_shift($trouve);<br>$parametres = array_map('intval', $trouve);                                   | Flight::route('GET /equipements/@id:[0-9]+', [EquipementController::class, 'detail']);                      | 2                                           |
+| Lecture de GET et POST             | public function get(string $cle): string<br>    {<br>        return trim($_GET[$cle] ?? '');<br>    }<br><br>    public function post(string $cle): string<br>    {<br>        return trim($_POST[$cle] ?? '');<br>    }                                   | GET: Flight::request()->query;<br>POST: Flight::request()->data;                      | 4                                           |
+| Rendu des vues                     | $this->vue('accueil', [<br>            'statistiques' => $statistiques,<br>        ], 'Accueil');                                   | afficher('accueil',<br>            ['statistiques' => $statistiques,],<br>            'Accueil'<br>        );                      | 0                                           |
+| Réponses 404 et 405                | function erreur(int $code, string $message): void<br>{<br>    http_response_code($code);<br><br>    vue('erreur', [<br>        'message' => $message,<br>        'code' => $code,<br>    ], 'Erreur ' . $code);<br><br>    exit;<br>}                                   | function erreur(int $code, string $message): void<br>{<br>    Flight::response()->status($code);<br><br>    Flight::render('erreur', [<br>        'message' => $message,<br>        'code' => $code,<br>    ], 'contenu');<br><br>    Flight::render('layout', [<br>        'titre' => 'Erreur ' . $code,<br>    ]);<br><br>    exit;<br>}                      |                                            |
+| Redirection                        | function rediriger(string $chemin): void<br>{<br>    header('Location: ' . url($chemin));<br>    exit;<br>}                                   | Flight::redirect('/equipements/' . $idEquipement);                      | 2                                           |
+| Chargement des classes             | spl_autoload_register(function (string $classe): void {<br>    $prefixe = 'App\\';<br><br>    if (!str_starts_with($classe, $prefixe)) {<br>        return;<br>    }<br><br>    $chemin = __DIR__ . '/' . str_replace('\\', '/', substr($classe, strlen($prefixe))) . '.php';<br><br>    if (is_file($chemin)) {<br>        require $chemin;<br>    }<br>});                                   | require RACINE . '/app/autoload.php';<br>require RACINE . '/vendor/autoload.php';                      | 8                                           |
 
 ## 4. Expérience de la partie 5 : lire le code de Flight
 
