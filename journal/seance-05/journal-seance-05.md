@@ -38,7 +38,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 |---|---|---|---|---|
 | 15mn| 1 | Complétion d'autoload dans composer.json. Suppression de app/autoload.php. Test php tests/modeles.php| | |
 | 1h30| 2 | Configuration de point d'entrée. Configuration des routes selon Flight. Adaptation du code sans Controller| | |
-| | 3 | | | |
+| 1h| 3 | Migration des contrôleurs à la fois| | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -67,14 +67,14 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | | |
-| `GET /equipements/2` | | |
-| `GET /equipements/abc` | | |
-| `GET /equipements/999` | | |
-| `POST /prets/nouveau` avec des données invalides | | |
-| `POST /prets/nouveau` avec des données valides (code de redirection) | | |
-| `GET /prets/3/retour` (route déclarée en POST seulement) | | |
-| `php tests/modeles.php` | | |
+| `GET /` | Page d'accueil| Oui|
+| `GET /equipements/2` | Page détail de l'équipement| Oui|
+| `GET /equipements/abc` | Page d'erreur avec layout. Code 404: La page demandée est introuvable.| Oui|
+| `GET /equipements/999` | Page d'erreur avec layout. Code 404: Equipement introuvable| Oui|
+| `POST /prets/nouveau` avec des données invalides | Toutes les erreurs sont affichées| Oui|
+| `POST /prets/nouveau` avec des données valides (code de redirection) | Redirection vers la page de détail de l'équipement. Code 303 See Other| Oui|
+| `GET /prets/3/retour` (route déclarée en POST seulement) | Erreur 405: Method not allowed| Oui|
+| `php tests/modeles.php` | Réussites des tests| Oui|
 
 ---
 

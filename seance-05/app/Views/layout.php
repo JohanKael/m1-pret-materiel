@@ -1,3 +1,6 @@
+<?php
+$chemin = Flight::request()->url;
+?>
 
 <!DOCTYPE html>
 <html lang="fr">
@@ -31,25 +34,25 @@
                     <ul class="navbar-nav ms-auto">
 
                         <li class="nav-item">
-                            <a class="nav-link <?= chemin_courant() === '/' ? 'active' : '' ?>"
-                               <?= chemin_courant() === '/' ? 'aria-current="page"' : '' ?>
-                               href="<?= e(url('/')) ?>">
+                            <a class="nav-link <?= $chemin === '/' ? 'active' : '' ?>"
+                                <?= $chemin === '/' ? 'aria-current="page"' : '' ?>
+                                href="<?= e(url('/')) ?>">
                                 Accueil
                             </a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link <?= chemin_courant() === '/equipements' || str_starts_with(chemin_courant(), '/equipements/') ? 'active' : '' ?>"
-                               <?= chemin_courant() === '/equipements' || str_starts_with(chemin_courant(), '/equipements/') ? 'aria-current="page"' : '' ?>
-                               href="<?= e(url('/equipements')) ?>">
+                            <a class="nav-link <?= $chemin === '/equipements' || str_starts_with($chemin, '/equipements/') ? 'active' : '' ?>"
+                                <?= $chemin === '/equipements' || str_starts_with($chemin, '/equipements/') ? 'aria-current="page"' : '' ?>
+                                href="<?= e(url('/equipements')) ?>">
                                 Équipements
                             </a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link <?= chemin_courant() === '/prets/nouveau' ? 'active' : '' ?>"
-                               <?= chemin_courant() === '/prets/nouveau' ? 'aria-current="page"' : '' ?>
-                               href="<?= e(url('/prets/nouveau')) ?>">
+                            <a class="nav-link <?= $chemin === '/prets/nouveau' ? 'active' : '' ?>"
+                                <?= $chemin === '/prets/nouveau' ? 'aria-current="page"' : '' ?>
+                                href="<?= e(url('/prets/nouveau')) ?>">
                                 Nouveau prêt
                             </a>
                         </li>

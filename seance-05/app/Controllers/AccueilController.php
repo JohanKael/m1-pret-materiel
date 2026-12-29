@@ -10,8 +10,10 @@ class AccueilController
     {
         $statistiques = Equipement::decompte();
 
-        vue('accueil', [
-            'statistiques' => $statistiques,
-        ], 'Accueil');
+        afficher(
+            'accueil',
+            ['statistiques' => $statistiques,],
+            'Accueil'
+        );
     }
 }

@@ -15,14 +15,20 @@ class EquipementController
 
         $equipements = Equipement::tous($recherche);
 
-        vue('equipements/liste', [
-            'equipements' => $equipements,
-            'recherche' => $recherche,
-        ], 'Liste des équipements');
+        afficher(
+            'equipements/liste',
+            [
+                'equipements' => $equipements,
+                'recherche' => $recherche,
+            ],
+            'Liste des équipements'
+        );
     }
 
-    public function detail(int|string $id): void
+    public function detail(string $id): void
     {
+        $id = (int)$id;
+
         $equipement = Equipement::trouver($id);
 
         if (!$equipement) {
@@ -31,7 +37,7 @@ class EquipementController
 
         $prets = Pret::deEquipement($id);
 
-        vue('equipements/detail', [
+        afficher('equipements/detail', [
             'equipement' => $equipement,
             'prets' => $prets,
         ], 'Détail de l’équipement');

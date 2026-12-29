@@ -11,3 +11,7 @@ Flight::route('GET /prets/nouveau', [PretController::class, 'formulaire']);
 Flight::route('POST /prets/nouveau', [PretController::class, 'enregistrer']);
 Flight::route('POST /prets/@id:[0-9]+/retour', [PretController::class, 'retour']);
 Flight::route('GET /prets/retards', [PretController::class, 'retards']);
+
+Flight::map('notFound', function () {
+    erreur(404, 'La page demandée est introuvable.');
+});

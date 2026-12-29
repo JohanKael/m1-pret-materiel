@@ -58,12 +58,16 @@ function rediriger(string $chemin): void
 // Affiche une page d'erreur.
 function erreur(int $code, string $message): void
 {
-    http_response_code($code);
+    Flight::response()->status($code);
 
-    vue('erreur', [
+    Flight::render('erreur', [
         'message' => $message,
         'code' => $code,
-    ], 'Erreur ' . $code);
+    ], 'contenu');
+
+    Flight::render('layout', [
+        'titre' => 'Erreur ' . $code,
+    ]);
 
     exit;
 }
@@ -93,4 +97,13 @@ function recuperer_message(): ?string
     unset($_SESSION['flash']);
 
     return $message;
+}
+
+function afficher(string $gabarit, array $donnees = [], string $titre = ''): void
+{
+    Flight::render($gabarit, $donnees, 'contenu');
+
+    Flight::render('layout', [
+        'titre' => $titre,
+    ]);
 }

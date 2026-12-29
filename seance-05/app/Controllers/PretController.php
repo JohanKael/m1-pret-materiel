@@ -18,7 +18,7 @@ class PretController
             FILTER_VALIDATE_INT
         );
 
-        vue('prets/formulaire', [
+        afficher('prets/formulaire', [
             'equipements' => $equipements,
             'erreurs' => [],
             'valeurs' => [
@@ -31,8 +31,6 @@ class PretController
 
     public function enregistrer(): void
     {
-        // Récupération des données du formulaire.
-
         $donnees = Flight::request()->data;
 
         $idEquipement = filter_var(
@@ -56,7 +54,7 @@ class PretController
         if (!empty($erreurs)) {
             $equipements = Equipement::disponibles();
 
-            vue('prets/formulaire', [
+            afficher('prets/formulaire', [
                 'equipements' => $equipements,
                 'valeurs' => $valeurs,
                 'erreurs' => $erreurs,
@@ -73,7 +71,7 @@ class PretController
 
                 $erreurs[] = "Cet équipement n'existe pas ou n'est plus disponible.";
 
-                vue('prets/formulaire', [
+                afficher('prets/formulaire', [
                     'equipements' => $equipements,
                     'valeurs' => $valeurs,
                     'erreurs' => $erreurs,
@@ -84,8 +82,7 @@ class PretController
 
             definir_message('Prêt enregistré avec succès.');
 
-            rediriger('/equipements/' . $idEquipement);
-
+            Flight::redirect('/equipements/' . $idEquipement);
         } catch (\PDOException $e) {
             erreur(
                 500,
@@ -94,19 +91,19 @@ class PretController
         }
     }
 
-    public function retour(int $id): void
+    public function retour(string $id): void
     {
+        $id = (int) $id;
+
         try {
             $resultat = Pret::rendre($id);
 
             if ($resultat === 'introuvable') {
                 erreur(404, "Le prêt demandé est introuvable.");
-                return;
             }
 
             if ($resultat === 'deja_retourne') {
                 erreur(409, "Ce prêt a déjà été retourné.");
-                return;
             }
 
             if ($resultat === 'erreur_etat') {
@@ -114,13 +111,11 @@ class PretController
                     409,
                     "Impossible de mettre à jour l'état de cet équipement."
                 );
-                return;
             }
 
             definir_message('Retour enregistré avec succès.');
 
-            rediriger('/equipements/' . $resultat);
-
+            Flight::redirect('/equipements/' . $resultat);
         } catch (\PDOException $e) {
             erreur(
                 500,
@@ -133,7 +128,7 @@ class PretController
     {
         $prets = Pret::enRetard();
 
-        vue('prets/retards', [
+        afficher('prets/retards', [
             'prets' => $prets,
         ], 'Prêts en retard');
     }
