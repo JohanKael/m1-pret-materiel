@@ -15,3 +15,6 @@ Flight::route('GET /prets/retards', [PretController::class, 'retards']);
 Flight::map('notFound', function () {
     erreur(404, 'La page demandée est introuvable.');
 });
+
+Flight::route('GET /api/equipements',[EquipementController::class, 'apiListe']);
+Flight::route('GET /api/equipements/@id:[0-9]+',[EquipementController::class, 'apiDetail']);
