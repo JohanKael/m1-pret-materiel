@@ -2,22 +2,23 @@
 
 namespace App\Controllers;
 
-use App\Core\Controller;
 use App\Models\Equipement;
 use App\Models\Pret;
 
-class PretController extends Controller
+use Flight;
+
+class PretController
 {
     public function formulaire(): void
     {
         $equipements = Equipement::disponibles();
 
         $idEquipement = filter_var(
-            $this->request->get('equipement'),
+            Flight::request()->query->equipement ?? null,
             FILTER_VALIDATE_INT
         );
 
-        $this->vue('prets/formulaire', [
+        vue('prets/formulaire', [
             'equipements' => $equipements,
             'erreurs' => [],
             'valeurs' => [
@@ -32,18 +33,20 @@ class PretController extends Controller
     {
         // Récupération des données du formulaire.
 
+        $donnees = Flight::request()->data;
+
         $idEquipement = filter_var(
-            $this->request->post('equipement'),
+            $donnees->equipement ?? null,
             FILTER_VALIDATE_INT
         );
 
         $valeurs = [
-            'emprunteur' => $this->request->post('emprunteur'),
-            'email' => $this->request->post('email'),
+            'emprunteur' => $donnees->emprunteur ?? null,
+            'email' => $donnees->email ?? null,
             'equipement' => $idEquipement !== false ? $idEquipement : null,
-            'date_sortie' => $this->request->post('date_sortie'),
-            'date_retour' => $this->request->post('date_retour'),
-            'remarques' => $this->request->post('remarques'),
+            'date_sortie' => $donnees->date_sortie ?? null,
+            'date_retour' => $donnees->date_retour ?? null,
+            'remarques' => $donnees->remarques ?? null,
         ];
 
         // Validation des données.
@@ -53,7 +56,7 @@ class PretController extends Controller
         if (!empty($erreurs)) {
             $equipements = Equipement::disponibles();
 
-            $this->vue('prets/formulaire', [
+            vue('prets/formulaire', [
                 'equipements' => $equipements,
                 'valeurs' => $valeurs,
                 'erreurs' => $erreurs,
@@ -70,7 +73,7 @@ class PretController extends Controller
 
                 $erreurs[] = "Cet équipement n'existe pas ou n'est plus disponible.";
 
-                $this->vue('prets/formulaire', [
+                vue('prets/formulaire', [
                     'equipements' => $equipements,
                     'valeurs' => $valeurs,
                     'erreurs' => $erreurs,
@@ -81,9 +84,10 @@ class PretController extends Controller
 
             definir_message('Prêt enregistré avec succès.');
 
-            $this->rediriger('/equipements/' . $idEquipement);
+            rediriger('/equipements/' . $idEquipement);
+
         } catch (\PDOException $e) {
-            $this->erreur(
+            erreur(
                 500,
                 "Une erreur est survenue lors de l'enregistrement du prêt."
             );
@@ -96,17 +100,17 @@ class PretController extends Controller
             $resultat = Pret::rendre($id);
 
             if ($resultat === 'introuvable') {
-                $this->erreur(404, "Le prêt demandé est introuvable.");
+                erreur(404, "Le prêt demandé est introuvable.");
                 return;
             }
 
             if ($resultat === 'deja_retourne') {
-                $this->erreur(409, "Ce prêt a déjà été retourné.");
+                erreur(409, "Ce prêt a déjà été retourné.");
                 return;
             }
 
             if ($resultat === 'erreur_etat') {
-                $this->erreur(
+                erreur(
                     409,
                     "Impossible de mettre à jour l'état de cet équipement."
                 );
@@ -115,9 +119,10 @@ class PretController extends Controller
 
             definir_message('Retour enregistré avec succès.');
 
-            $this->rediriger('/equipements/' . $resultat);
+            rediriger('/equipements/' . $resultat);
+
         } catch (\PDOException $e) {
-            $this->erreur(
+            erreur(
                 500,
                 "Une erreur est survenue lors du retour de l'équipement."
             );
@@ -128,10 +133,8 @@ class PretController extends Controller
     {
         $prets = Pret::enRetard();
 
-        $this->vue('prets/retards', [
+        vue('prets/retards', [
             'prets' => $prets,
-            'Prêts en retard'
-        ]);
+        ], 'Prêts en retard');
     }
-
 }

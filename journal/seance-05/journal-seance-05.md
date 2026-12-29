@@ -37,7 +37,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 15mn| 1 | Complétion d'autoload dans composer.json. Suppression de app/autoload.php. Test php tests/modeles.php| | |
-| | 2 | | | |
+| 1h30| 2 | Configuration de point d'entrée. Configuration des routes selon Flight. Adaptation du code sans Controller| | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -51,7 +51,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 2 : qui crée l'objet contrôleur : votre code ou Flight ? Que se passe-t-il si une méthode de contrôleur déclare un paramètre `int $id` ? Notez le message d'erreur exact et son explication.**
 
-> Réponse :
+> Réponse : C'est Flight qui crée maintenant l'objet contrôleur. Si une méthode de contrôleur déclare un paramètre int $ id, PHP rencontre un incompatibilité et envoi le code 500. Le message était: App\Controllers\EquipementController::detail(): Argument #1 ($ id) must be of type int, string given, called in vendor/flightphp/core/flight/core/Dispatcher.php on line 344.
 
 **Partie 4 : quelle conclusion tirez-vous du tableau de comparaison : fonctions prises en charge par le micro-framework, et éléments restant à votre charge ?**
 
@@ -92,12 +92,12 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
+  - **Partie / niveau** : Partie 1, Niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : Essai de lire les Controller pour voir le problème
+- **Prompt envoyé** : Comment migrer un un MVC fait maison vers Flight au niveau du controller si dans mon Controller qui est la classe parent des autres controlleurs j'ai un Request(fait maison) qui est instancié dans le constructeur quand l'objet Controller est instancié?
+- **Réponse retenue (résumé)** : Flight comprend déjà son propre système de gestion de requête en Flight::request()
 - **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Vérification effectuée (documentation, test, relecture du code)** : 
 - **Apprentissage (une phrase, avec vos mots)** :
 
 ### Échange n° 2
@@ -120,7 +120,8 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| Error: Undefined type 'App\Controllers\Flight'.(EquipementController.php)| Manque d'import de Flight| Ajout de use Flight;| Quand on utilise Flight|
+| Erreur lors du lancement de / après avoir configurer index.php et routes.php: 500 Internal Server Error                                                                         | Lorsque Flight appelle le AccueilController, il a besoin d'instancier un Controller qui exige un objet request mais Flight ne peut pas lui transmettre cet argument                         | Enlever le constructeur dans Controller et l'attribut request                    | Lors du changement vers Flight, on migre le Controller vers Flight et le Controller doit alors suivre la logique de Flight                       |
 
 ---
 

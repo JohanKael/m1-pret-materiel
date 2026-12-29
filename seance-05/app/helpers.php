@@ -7,8 +7,7 @@ function chemin_courant(): string
 }
 
 
-
-// Échappe un texte avant affichage dans une page HTML
+// Échappe un texte avant affichage dans une page HTML.
 function e(?string $texte): string
 {
     return htmlspecialchars($texte ?? '', ENT_QUOTES, 'UTF-8');
@@ -26,29 +25,29 @@ function classe_etat(string $etat): string
 }
 
 
-
+// Retourne une URL.
 function url(string $chemin): string
 {
     return $chemin;
 }
 
 
-
+// Affiche une vue avec les données et le layout.
 function vue(string $gabarit, array $donnees = [], string $titre = ''): void
 {
     extract($donnees);
 
     ob_start();
 
-    require RACINE . '/templates/' . $gabarit . '.php';
+    require RACINE . '/app/Views/' . $gabarit . '.php';
 
     $contenu = ob_get_clean();
 
-    require RACINE . '/templates/layout.php';
+    require RACINE . '/app/Views/layout.php';
 }
 
 
-
+// Redirige vers une URL.
 function rediriger(string $chemin): void
 {
     header('Location: ' . url($chemin));
@@ -56,7 +55,7 @@ function rediriger(string $chemin): void
 }
 
 
-
+// Affiche une page d'erreur.
 function erreur(int $code, string $message): void
 {
     http_response_code($code);
@@ -70,8 +69,7 @@ function erreur(int $code, string $message): void
 }
 
 
-
-
+// Démarre la session si elle n'est pas déjà active.
 function demarrer_session(): void
 {
     if (session_status() === PHP_SESSION_NONE) {
@@ -96,5 +94,3 @@ function recuperer_message(): ?string
 
     return $message;
 }
-
-
