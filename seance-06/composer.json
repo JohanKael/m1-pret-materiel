@@ -1,5 +1,6 @@
 {
     "name": "etu/pret-materiel",
+    "description": "Application de gestion des prêts de matériel",
     "authors": [
         {
             "name": "JohanKael",

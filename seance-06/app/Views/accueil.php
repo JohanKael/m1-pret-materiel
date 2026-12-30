@@ -1,3 +1,5 @@
+<!-- Test Docker -->
+
 <main class="py-5 d-flex flex-column justify-content-center">
     <h1>Le nombre d'équipements par état</h1>
 

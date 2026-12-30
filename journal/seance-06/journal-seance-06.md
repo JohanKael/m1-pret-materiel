@@ -39,7 +39,7 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 | 35mn| 2 | Complétion des trous et création des fichiers. Construction de l'image. Lancement du conteneur| | |
 | 1h| 3 | Ecriture de docker-compose.yml et adaptation de config.php. Lancement et arrêt du conteneur sans suppression du volume| | |
 | 30mn| 4 | Test avec volume, avec suppression du volume et sans volume| | |
-| | 5 | | | |
+| 25mn| 5 | Mesure de cache après modification| | |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -62,7 +62,7 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 
 **Partie 5 : que se passerait-il à chaque modification de code si `COPY composer...` et `RUN composer install` venaient après `COPY . .` ?**
 
-> Réponse :
+> Réponse : Si COPY composer... et RUN composer install venaient après COPY . . alors chaque modification d'un fichier du projet pourrait entraîner une réinstallation inutile des dépendances.
 
 ---
 
@@ -83,9 +83,9 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 ## 4. Expériences A et B (parties 4 et 5)
 
 - **Expérience A : résultat avec volume, avec `down -v`, sans volume** : Le prêt est enregistré avec le volume mais avec down -v le volume est supprimé et la base est recrée
-- **Expérience B : durée de la 2e construction sans modification** :
-- **Expérience B : couches recalculées après modification d'une vue, puis de `composer.json`** :
-- **Expérience B : taille de l'image et couche la plus lourde** :
+- **Expérience B : durée de la 2e construction sans modification** : 0.7s
+- **Expérience B : couches recalculées après modification d'une vue, puis de `composer.json`** : modification d'une vue: COPY .., jusqu'à RUN chmod +x /usr/local/bin/entrypoint.sh. Modification de composer.json: COPY composer.json composer.lock ./ jusqu'à RUN chmod +x /usr/local/bin/entrypoint.sh
+- **Expérience B : taille de l'image et couche la plus lourde** : Image: 781mb. Couche: 353mb
 
 ---
 
