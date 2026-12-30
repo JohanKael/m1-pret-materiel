@@ -5,7 +5,7 @@
 | **Numéro ETU** | ETU001803 |
 | **Nom et prénom** | RAFANOMEZANTSOA Johan Kaël |
 | **Date** | 30/12/2026 |
-| **Durée réelle** | |
+| **Durée réelle** | 3h10|
 | **Dépôt public** | https://github.com/JohanKael/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-06/journal-seance-06.md` |
 | **Dernier commit** | |
@@ -40,7 +40,7 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 | 1h| 3 | Ecriture de docker-compose.yml et adaptation de config.php. Lancement et arrêt du conteneur sans suppression du volume| | |
 | 30mn| 4 | Test avec volume, avec suppression du volume et sans volume| | |
 | 25mn| 5 | Mesure de cache après modification| | |
-| | 6 | | | |
+| 20mn| 6 | Set d'un healthcheck| | |
 
 ### Questions posées par le TP
 
@@ -135,13 +135,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 5
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
+- **Partie / niveau** : Partie 6, Niveau 3
+- **Essai seul avant le prompt (durée, résultat)** : Lecture de documentation
+- **Prompt envoyé** : c'est quoi un multi-stage build et à quoi cela sert?
+- **Réponse retenue (résumé)** : Le multi-stage build est une fonctionnalité de Docker qui permet d'utiliser plusieurs images de base dans un même Dockerfile, afin de séparer les étapes de construction de l'application de son environnement final d'exécution. Son principal but est de réduire la taille de l'image finale
 - **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Vérification effectuée (documentation, test, relecture du code)** : Modification du Dockerfile
+- **Apprentissage (une phrase, avec vos mots)** : C'est un séparation par étapes des images pour réduire la taille de l'image mais c'est surtout utile car l'application n'a pas forcément besoin de Git et de Composer pour être executé
 
 
 ---
@@ -158,8 +158,8 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
+- **Défi choisi** (A, B, C ou D) : B, Contrôle de santé
+- **Démarche suivie** : Recherche de syntaxe healthcheck de Docker, ajout de healthcheck dans docker-compose, ajout de curl dans Dockerfile à installer, docker compose --build -d et test avec docker compose ps 
 - **Résultat** (captures dans `journal/seance-06/captures/`) :
 - **Limites constatées** :
 
@@ -169,51 +169,51 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Différence entre une image et un conteneur**
 
-> 
+>  Une image contient tous le code,dépendances etc pour lancer l'application. Un conteneur est celui qui s'occupe d'éxecuter cet image
 
 **2. Rôle d'un volume et exemple de donnée à y placer**
 
-> 
+>  Volume contient des données que l'on ne veut pas perdre même après destruction d'un conteneur. Exemple de donnée à y placer: variable d'environnement
 
 **3. Pourquoi l'ordre des instructions d'un `Dockerfile` influence-t-il la durée de construction ?**
 
-> 
+>  Car cela pourrait forcer d'autres instructions même si rien n'a changé pour cette instruction juste parce que l'instruction qui se trouvait au-dessus a changé
 
 **4. Pourquoi lire la configuration dans les variables d'environnement ?**
 
-> 
+>  Pour une raison de sécurité. On ne hardcode jamais les variables dans le projet
 
 **5. À quoi sert un fichier `.dockerignore` ?**
 
-> 
+>  Un fichier dockignore sert à exclure certains fichiers pour le build pour ne pas surcharger inutilement l'execution
 
 **6. Un avantage et une limite de Docker pour un projet d'étudiant**
 
-> 
+>  L'avantage pour un projet étudiant est que le projet n'est pas volumineux alors le build ne met pas trop de temps. Une limite serait que certaines dépendances pourrait être télécharger via internet
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : Dockerfile, docker compose
+- **Une notion encore floue** : Syntaxe de structuration dans Dockerfile
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : Dockerfile(certaines syntaxes)
+- **Part du travail assistée par l'IA** (estimation en %) : 30%
 - **Trois différences imaginées entre SQLite et un serveur de base de données (pour la séance 7)** :
-  1.
-  2.
-  3.
-- **Question à poser en début de séance 7** :
+  1.Un serveur de base de données a besoin d'un serveur indépendant
+  2.SQLite est accessible directement via fichier
+  3.SQLite ne comprend pas de migration
+- **Question à poser en début de séance 7** : 
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Lancer et arrêter un conteneur | ☐ | ☐ | ☐ | ☐ |
-| Lire un `Dockerfile` | ☐ | ☐ | ☐ | ☐ |
-| Écrire un fichier Docker Compose | ☐ | ☐ | ☐ | ☐ |
-| Utiliser un volume pour conserver des données | ☐ | ☐ | ☐ | ☐ |
-| Configurer une application par variables d'environnement | ☐ | ☐ | ☐ | ☐ |
+| Lancer et arrêter un conteneur | ☐ | ☐ | ☐ | ☒ |
+| Lire un `Dockerfile` | ☐ | ☐ | ☐ | ☒ |
+| Écrire un fichier Docker Compose | ☐ | ☐ | ☐ | ☒ |
+| Utiliser un volume pour conserver des données | ☐ | ☐ | ☐ | ☒ |
+| Configurer une application par variables d'environnement | ☐ | ☐ | ☐ | ☒ |
 
 ---
 
