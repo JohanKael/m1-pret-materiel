@@ -37,7 +37,7 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 |---|---|---|---|---|
 | 20mn| 1 | Excecution des commandes. Test de tests/modeles.php avec Docker| | |
 | 35mn| 2 | Complétion des trous et création des fichiers. Construction de l'image. Lancement du conteneur| | |
-| | 3 | | | |
+| 1h| 3 | Ecriture de docker-compose.yml et adaptation de config.php. Lancement et arrêt du conteneur sans suppression du volume| | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -50,11 +50,11 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 
 **Partie 2 : pourquoi copier `composer.json` et `composer.lock` avant le reste du code ? Que se passe-t-il à la deuxième construction sans modification ? Pourquoi Apache sert-il `public/` et pas la racine du projet ?**
 
-> Réponse : composer.json et composer.lock passe avant le code car contrairement au reste du code, elle ne change pas souvent. À la deuxième construction sans fichier changé, elle se fait plus rapidement. Apache sert public au lieu de la racine du projet pour que toutes requêtes passent par index.php, de ce fait les autres dossier ne sont pas accessibles 
+> Réponse : composer.json et composer.lock passe avant le code car contrairement au reste du code, elle ne change pas souvent. À la deuxième construction sans fichier changé, elle se fait plus rapidement. Apache sert public au lieu de la racine du projet pour que toutes requêtes passent par index.php, de ce fait les autres dossier ne sont pas accessibles. 
 
 **Partie 3 : pourquoi la configuration vient-elle de l'environnement plutôt que du code ? Quelle différence entre `docker compose down` et `docker compose down -v` ?**
 
-> Réponse :
+> Réponse : La configuration de l'environnement vient plutôt que le code car le code aura ensuite besoin de cet environnement. Docker compose down supprime juste le conteneur mais avec l'option -v, le volume est aussi supprimé
 
 **Partie 4 : où Docker stocke-t-il le volume sur votre machine (`docker volume inspect`) ? Quelles données de votre application méritent-elles un volume ?**
 
@@ -70,13 +70,13 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `docker compose up --build` : application accessible sur `http://localhost:8080` | | |
-| Logs du premier démarrage : création de la base | | |
-| Logs d'un second démarrage : pas de recréation | | |
-| Prêt créé, puis `docker compose down` et `docker compose up` : prêt présent ? | | |
-| `docker compose down -v` puis `docker compose up` : état de la base | | |
-| Application lancée sans Docker (`php -S localhost:8000 -t public`) | | |
-| `php tests/modeles.php` sur la machine hôte | | |
+| `docker compose up --build` : application accessible sur `http://localhost:8080` | La page d'accueil s'ouvre sous le port 8080| Oui|
+| Logs du premier démarrage : création de la base | web-1  \| Première exécution : création de la base<br>web-1  \| Base créée : 4 équipements| Oui|
+| Logs d'un second démarrage : pas de recréation | Il n'y a plus de log| Oui|
+| Prêt créé, puis `docker compose down` et `docker compose up` : prêt présent ? | Le prêt est toujours présent| Oui|
+| `docker compose down -v` puis `docker compose up` : état de la base | L'état de la base est restauré| Oui|
+| Application lancée sans Docker (`php -S localhost:8000 -t public`) | L'application est accessible localement sans conteneur| Oui|
+| `php tests/modeles.php` sur la machine hôte | Les tests sont réussis| Oui|
 
 ---
 
@@ -95,16 +95,46 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
+- **Partie / niveau** : Partie 3, Niveau 2
 - **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
+- **Prompt envoyé** : c'est quoi docker-compose.yml?
+- **Réponse retenue (résumé)** : docker-compose.yml est un fichier qui permet de définir et de gérer plusieurs conteneurs Docker en un ensemble
 - **Réponse rejetée ou modifiée, avec la raison** :
 - **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Apprentissage (une phrase, avec vos mots)** : Elle permet à plusieurs conteneur de se communiquer entre eux
 
 ### Échange n° 2
 
+- **Partie / niveau** : Partie 3, Niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : documentation sur la syntaxe de service de docker compose
+- **Prompt envoyé** : comment créer un service web et ajouter un port de redirection?
+- **Réponse retenue (résumé)** : Dans Docker Compose, tu peux créer un service web avec la propriété services, puis configurer une redirection de port avec ports.
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** : Ajustement du code dans docker-compose.yml
+- **Apprentissage (une phrase, avec vos mots)** : la première ligne commence par services: et pour le port de redirection c'est ports: -'8080:80'(port local vers port conteneur)
+
+### Échange n° 3
+
+- **Partie / niveau** :
+- **Essai seul avant le prompt (durée, résultat)** : Lecture de documentation docker-compose.yml
+- **Prompt envoyé** : à quoi sert l'image dans la documentation de docker-compose.yml? Et ai-je besoin de cela pour créer un service web? 
+- **Réponse retenue (résumé)** : l'image sert à indiquer quelle image Docker doit être utiliser pour créer le conteneur. Oui il est nécessaire
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Apprentissage (une phrase, avec vos mots)** : L'image est nécessaire mais on peut l'implémenter en image ou en build
+
+### Échange n° 4
+
+- **Partie / niveau** : Partie 3, Niveau 2
+- **Essai seul avant le prompt (durée, résultat)** :
+- **Prompt envoyé** : quel est le code minimum qu'on peut retrouver dans un docker-compose.yml?
+- **Réponse retenue (résumé)** : les codes minimums sont services: web: image: xxx
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Apprentissage (une phrase, avec vos mots)** : L'image reste essentielle mais le minimum à ajouter pour accéder au serveur web est le ports:
+
+### Échange n° 5
+
 - **Partie / niveau** :
 - **Essai seul avant le prompt (durée, résultat)** :
 - **Prompt envoyé** :
@@ -113,7 +143,6 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée (documentation, test, relecture du code)** :
 - **Apprentissage (une phrase, avec vos mots)** :
 
-*(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
 
