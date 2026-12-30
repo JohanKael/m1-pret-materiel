@@ -36,7 +36,7 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 20mn| 1 | Excecution des commandes. Test de tests/modeles.php avec Docker| | |
-| | 2 | | | |
+| 35mn| 2 | Complétion des trous et création des fichiers. Construction de l'image. Lancement du conteneur| | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -50,7 +50,7 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 
 **Partie 2 : pourquoi copier `composer.json` et `composer.lock` avant le reste du code ? Que se passe-t-il à la deuxième construction sans modification ? Pourquoi Apache sert-il `public/` et pas la racine du projet ?**
 
-> Réponse :
+> Réponse : composer.json et composer.lock passe avant le code car contrairement au reste du code, elle ne change pas souvent. À la deuxième construction sans fichier changé, elle se fait plus rapidement. Apache sert public au lieu de la racine du projet pour que toutes requêtes passent par index.php, de ce fait les autres dossier ne sont pas accessibles 
 
 **Partie 3 : pourquoi la configuration vient-elle de l'environnement plutôt que du code ? Quelle différence entre `docker compose down` et `docker compose down -v` ?**
 
