@@ -38,7 +38,7 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 | 20mn| 1 | Excecution des commandes. Test de tests/modeles.php avec Docker| | |
 | 35mn| 2 | Complétion des trous et création des fichiers. Construction de l'image. Lancement du conteneur| | |
 | 1h| 3 | Ecriture de docker-compose.yml et adaptation de config.php. Lancement et arrêt du conteneur sans suppression du volume| | |
-| | 4 | | | |
+| 30mn| 4 | Test avec volume, avec suppression du volume et sans volume| | |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -58,7 +58,7 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 
 **Partie 4 : où Docker stocke-t-il le volume sur votre machine (`docker volume inspect`) ? Quelles données de votre application méritent-elles un volume ?**
 
-> Réponse :
+> Réponse : Elle est stocké au /var/lib/docker/volumes/seance-06_donnees/_data. Les données qui méritent d'être stocké dans le volume sont les données que l'on souhaite conserver malgré la suppression du conteneur
 
 **Partie 5 : que se passerait-il à chaque modification de code si `COPY composer...` et `RUN composer install` venaient après `COPY . .` ?**
 
@@ -82,7 +82,7 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 
 ## 4. Expériences A et B (parties 4 et 5)
 
-- **Expérience A : résultat avec volume, avec `down -v`, sans volume** :
+- **Expérience A : résultat avec volume, avec `down -v`, sans volume** : Le prêt est enregistré avec le volume mais avec down -v le volume est supprimé et la base est recrée
 - **Expérience B : durée de la 2e construction sans modification** :
 - **Expérience B : couches recalculées après modification d'une vue, puis de `composer.json`** :
 - **Expérience B : taille de l'image et couche la plus lourde** :
